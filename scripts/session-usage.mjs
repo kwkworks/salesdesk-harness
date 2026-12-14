@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 대화형(사람이 승인하며 진행한) 실행의 토큰과 비용을 Claude Code 대화 기록에서 집계한다.
 // 헤드리스 평가는 claude -p가 비용을 돌려주지만 대화형 실행은 그렇지 않아서, 대화 기록의 usage를 모델별로 더해 정가로 환산한다.
-// 사용: node scripts/session-usage.mjs <실행ID> <세션 대화 기록.jsonl>
+// 사용: node scripts/session-usage.mjs <실행ID> <세션 대화 기록.jsonl> [이어한 세션의 대화 기록.jsonl ...]
 //   서브에이전트 기록은 <세션 대화 기록 이름>/subagents/*.jsonl 에서 함께 읽는다.
 // 결과: docs/usage/<실행ID>.json (뷰어 빌드가 읽는다). 대화 기록의 경로와 내용은 결과에 넣지 않는다.
 import fs from "node:fs";
@@ -9,9 +9,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const [runId, transcript] = process.argv.slice(2);
-if (!/^run-[0-9]{8}-[0-9]{6}-[a-z0-9]{4}$/.test(runId ?? "") || !transcript || !fs.existsSync(transcript)) {
-  console.error("사용: node scripts/session-usage.mjs <실행ID> <세션 대화 기록.jsonl>");
+const [runId, ...transcripts] = process.argv.slice(2);
+if (!/^run-[0-9]{8}-[0-9]{6}-[a-z0-9]{4}$/.test(runId ?? "") || !transcripts.length || !transcripts.every((t) => fs.existsSync(t))) {
+  console.error("사용: node scripts/session-usage.mjs <실행ID> <세션 대화 기록.jsonl> [이어한 세션의 대화 기록.jsonl ...]");
   process.exit(2);
 }
 
@@ -64,25 +64,37 @@ const cost = (model, u) => {
 const total = (u) => u.input + u.output + u.cache_read + u.cache_write_5m + u.cache_write_1h;
 
 const parts = [];
-const main = tally(transcript);
-for (const [model, u] of Object.entries(main.by)) parts.push({ role: "오케스트레이터(메인 세션)", model, ...u, tokens: total(u), cost_usd: cost(model, u) });
-const subDir = path.join(transcript.replace(/\.jsonl$/, ""), "subagents");
-let subCount = 0;
-const sub = {};
-if (fs.existsSync(subDir))
-  for (const f of fs.readdirSync(subDir).filter((x) => x.endsWith(".jsonl"))) {
-    const t = tally(path.join(subDir, f));
-    if (Object.keys(t.by).length) subCount++;
-    for (const [model, u] of Object.entries(t.by)) {
-      const acc = (sub[model] ??= { requests: 0, input: 0, output: 0, cache_read: 0, cache_write_5m: 0, cache_write_1h: 0 });
-      for (const k of Object.keys(acc)) acc[k] += u[k];
-    }
+const blank = () => ({ requests: 0, input: 0, output: 0, cache_read: 0, cache_write_5m: 0, cache_write_1h: 0 });
+const merge = (into, by) => {
+  for (const [model, u] of Object.entries(by)) {
+    const acc = (into[model] ??= blank());
+    for (const k of Object.keys(acc)) acc[k] += u[k];
   }
+};
+const mainBy = {};
+const sub = {};
+const main = { first: null, last: null };
+let subCount = 0;
+for (const transcript of transcripts) {
+  const t = tally(transcript);
+  merge(mainBy, t.by);
+  if (t.first && (!main.first || t.first < main.first)) main.first = t.first;
+  if (t.last && (!main.last || t.last > main.last)) main.last = t.last;
+  const subDir = path.join(transcript.replace(/\.jsonl$/, ""), "subagents");
+  if (fs.existsSync(subDir))
+    for (const f of fs.readdirSync(subDir).filter((x) => x.endsWith(".jsonl"))) {
+      const st = tally(path.join(subDir, f));
+      if (Object.keys(st.by).length) subCount++;
+      merge(sub, st.by);
+    }
+}
+for (const [model, u] of Object.entries(mainBy)) parts.push({ role: "오케스트레이터(메인 세션)", model, ...u, tokens: total(u), cost_usd: cost(model, u) });
 for (const [model, u] of Object.entries(sub)) parts.push({ role: "서브에이전트", model, ...u, tokens: total(u), cost_usd: cost(model, u) });
 
 const out = {
   run_id: runId,
   method: "Claude Code 대화 기록의 응답별 usage를 모델별로 합산해 정가로 환산한 추정값. 요금제 사용량에서 차감되므로 실제 청구액이 아니다.",
+  sessions: transcripts.length,
   session_first_ts: main.first,
   session_last_ts: main.last,
   subagent_transcripts: subCount,

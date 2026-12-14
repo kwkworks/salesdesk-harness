@@ -81,7 +81,8 @@ try {
   }
   const ti = input.tool_input || {};
   const tr = input.tool_response;
-  const text = typeof tr === "string" ? tr : JSON.stringify(tr ?? "");
+  // 도구 응답에 로컬 경로(사용자 홈 폴더)가 섞여 들어오면 기록에 남기지 않는다.
+  const text = (typeof tr === "string" ? tr : JSON.stringify(tr ?? "")).replace(/[A-Za-z]:(?:\\+|\/)Users(?:\\+|\/)[^\\\/"\s]+/g, "~").replace(/\/(?:home|Users)\/[^\/"\s]+/g, "~");
   const entry = {
     ts: new Date().toISOString(),
     source: "hook",

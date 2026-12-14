@@ -73,6 +73,9 @@ function sessionUsage(id) {
   }
 }
 
+// 기록에 로컬 경로(사용자 홈 폴더)가 들어 있으면 화면 자료에서는 가린다.
+const redact = (v) => JSON.parse(JSON.stringify(v).replace(/[A-Za-z]:(?:\\+|\/)Users(?:\\+|\/)[^\\\/"\s]+/g, "~"));
+
 const STAGES = {
   find_customer: "1 요청 해석",
   search_products: "1 요청 해석",
@@ -133,7 +136,7 @@ for (const src of sources) {
     }
     if (state.kind !== "salesdesk") continue; // 이 하네스의 실행만 포함
     // 이름 없는 SubagentStop(하네스 내부 보조 호출)은 사용량 정보가 없어 화면에서 뺀다. 원본 trace.jsonl에는 남아 있다.
-    const trace = readLines(path.join(dir, "trace.jsonl")).filter((e) => !(e.tool === "SubagentStop" && !e.agent)).map((e) => ({ ...e, stage: stageOf(e) }));
+    const trace = readLines(path.join(dir, "trace.jsonl")).filter((e) => !(e.tool === "SubagentStop" && !e.agent)).map((e) => ({ ...redact(e), stage: stageOf(e) }));
     const ts = trace.map((e) => new Date(e.ts).getTime()).filter(Boolean);
     runs.push({
       source: src.label,

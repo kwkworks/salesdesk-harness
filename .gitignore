@@ -7,3 +7,4 @@ node_modules/
 **/runs/.current-run
 *.err
 runs/run-20261214-113305-6nqh/
+runs/run-20261214-160509-3mig/trace.jsonl

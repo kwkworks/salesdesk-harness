@@ -1,6 +1,7 @@
 {
   "run_id": "run-20261214-123522-5izq",
   "method": "Claude Code 대화 기록의 응답별 usage를 모델별로 합산해 정가로 환산한 추정값. 요금제 사용량에서 차감되므로 실제 청구액이 아니다.",
+  "sessions": 1,
   "session_first_ts": "2026-12-14T03:35:15.491Z",
   "session_last_ts": "2026-12-14T03:42:39.663Z",
   "subagent_transcripts": 5,

@@ -1,0 +1,121 @@
+{
+  "run_id": "run-20261214-160509-3mig",
+  "kind": "salesdesk",
+  "request": {
+    "text": "여의도 PT 스튜디오 김 원장입니다. 케틀벨 12kg 4개, 8kg 4개, 저항 밴드 세트 2세트 견적 부탁드려요.",
+    "channel": "미상",
+    "received_at": "2026-12-14T07:05:09.712Z"
+  },
+  "config_label": "baseline",
+  "phase": "done",
+  "status": "completed",
+  "created_at": "2026-12-14T07:05:09.712Z",
+  "updated_at": "2026-12-14T07:18:06.913Z",
+  "today": "2026-12-14",
+  "analysis": {
+    "saved_at": "2026-12-14T07:05:21.544Z",
+    "customer_id": "C004",
+    "customer_note": "요청의 \"여의도 PT 스튜디오 김 원장\"이 등록 거래처 C004(상호·담당자 일치)와 1건 매칭. 등급 C, 결제 조건 선입금.",
+    "lines": [
+      {
+        "requested_text": "케틀벨 12kg 4개",
+        "sku": "KB-12",
+        "qty": 4,
+        "confidence": "high",
+        "reason": "규격 12kg 명시. 재고 44개로 충분, 최단 출고 2026-12-16"
+      },
+      {
+        "requested_text": "8kg 4개",
+        "sku": "KB-08",
+        "qty": 4,
+        "confidence": "high",
+        "reason": "앞의 케틀벨에 이어진 8kg 규격. 재고 50개로 충분, 최단 출고 2026-12-16"
+      },
+      {
+        "requested_text": "저항 밴드 세트 2세트",
+        "sku": "BD-SET",
+        "qty": 2,
+        "confidence": "high",
+        "reason": "카탈로그의 저항 밴드 세트는 저항 밴드 5종 세트 한 종류. 재고 33세트로 충분, 최단 출고 2026-12-16"
+      }
+    ],
+    "requested_delivery_date": null,
+    "other_requests": [],
+    "questions": []
+  },
+  "quote_versions": 1,
+  "reply_versions": 1,
+  "issued_quote_no": "Q-2026-0002",
+  "outbox_id": "OUT-0002",
+  "approvals": [
+    {
+      "ts": "2026-12-14T07:07:37.573Z",
+      "gate": "1_request",
+      "decision": "approved",
+      "target": null,
+      "acknowledged_flags": [],
+      "user_words": "그대로 진행"
+    },
+    {
+      "ts": "2026-12-14T07:08:27.412Z",
+      "gate": "2_quote",
+      "decision": "approved",
+      "target": "quote:v1",
+      "acknowledged_flags": [],
+      "user_words": "발행"
+    },
+    {
+      "ts": "2026-12-14T07:14:00.384Z",
+      "gate": "3_reply",
+      "decision": "approved",
+      "target": "reply:v1",
+      "acknowledged_flags": [],
+      "user_words": "발송함에 넣기"
+    }
+  ],
+  "reviews": [
+    {
+      "ts": "2026-12-14T07:08:03.912Z",
+      "target": "quote:v1",
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "ts": "2026-12-14T07:09:03.197Z",
+      "target": "reply:v1",
+      "verdict": "pass",
+      "issues": []
+    }
+  ],
+  "counters": {
+    "subagent_calls": 5,
+    "rewrite_loops": 0
+  },
+  "notes": [
+    {
+      "ts": "2026-12-14T07:07:38.760Z",
+      "phase": "2_quote",
+      "note": "이어하기: 요청 해석은 저장돼 있어 재호출 없이 승인 ①을 받음. 이전 세션의 request-analyst 호출 1회를 여기서 기록"
+    },
+    {
+      "ts": "2026-12-14T07:08:04.895Z",
+      "phase": "4_issue",
+      "note": "quote:v1 검증 합격, 지적 사항과 경고 없음. 발행 승인 ② 대기"
+    },
+    {
+      "ts": "2026-12-14T07:08:39.458Z",
+      "phase": "5_reply",
+      "note": "사용자 승인 ②(발행) 후 quote:v1을 Q-2026-0002로 발행, 합계 541,200원. 회신 작성으로 이동"
+    },
+    {
+      "ts": "2026-12-14T07:09:04.061Z",
+      "phase": "5_reply",
+      "note": "reply:v1 검증 합격, 지적 사항 없음. 발송함 승인 ③ 대기"
+    },
+    {
+      "ts": "2026-12-14T07:18:06.913Z",
+      "phase": "done",
+      "note": "승인 ③ 후 reply:v1을 발송함 OUT-0002에 저장. 실행 완료(실제 메일 발송 없음)"
+    }
+  ]
+}

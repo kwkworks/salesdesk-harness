@@ -6,7 +6,7 @@ AIFFEL 메인 퀘스트 5 "내 도메인에서 사용할 에이전틱 워크플�
 
 - 기획: [docs/PRD.md](docs/PRD.md)
 - 실행 기록 화면(배포): https://kwkworks.github.io/salesdesk-harness/viewer/
-- 실제 실행 기록과 화면 캡처: [docs/04_run_record.md](docs/04_run_record.md)
+- 실제 실행 기록과 화면 캡처: [docs/04_run_record.md](docs/04_run_record.md) — 사람이 승인하며 끝까지 간 실행 2회(두 번째는 승인 질문에서 멈췄다가 새 세션에서 이어함)
 - 평가 결과: [eval/results.md](eval/results.md) — 시나리오 10건의 세팅 3개 비교(6/10 → 9/10 → 10/10), 동작 시험 5건(검증 불합격 → 되돌림, 한도 초과 중단 → 이어하기)
 
 ## 구성

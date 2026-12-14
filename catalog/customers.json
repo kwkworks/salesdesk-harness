@@ -1,0 +1,10 @@
+[
+  { "id": "C001", "name": "크로스핏 한강", "aliases": ["한강 크로스핏", "CF한강"], "type": "크로스핏 박스", "grade": "A", "contact": "박 대표", "email": "owner@cf-hangang.example", "payment_terms": "월말 정산", "credit_limit": 15000000, "outstanding": 2400000 },
+  { "id": "C002", "name": "마곡 피트니스", "aliases": ["마곡피트니스", "마곡 헬스"], "type": "헬스장", "grade": "B", "contact": "이 실장", "email": "manager@magok-fit.example", "payment_terms": "월말 정산", "credit_limit": 8000000, "outstanding": 6900000 },
+  { "id": "C003", "name": "목동 스포츠센터", "aliases": ["목동스포츠센터", "목동센터"], "type": "종합 스포츠센터", "grade": "A", "contact": "최 팀장", "email": "purchase@mokdong-sc.example", "payment_terms": "월말 정산", "credit_limit": 30000000, "outstanding": 0 },
+  { "id": "C004", "name": "여의도 PT 스튜디오", "aliases": ["여의도PT", "여의도 피티"], "type": "PT 스튜디오", "grade": "C", "contact": "김 원장", "email": "hello@yeouido-pt.example", "payment_terms": "선입금", "credit_limit": 0, "outstanding": 0 },
+  { "id": "C005", "name": "강서고등학교 체육부", "aliases": ["강서고", "강서고등학교"], "type": "학교", "grade": "B", "contact": "정 선생님", "email": "pe@gangseo-hs.example", "payment_terms": "납품 후 30일", "credit_limit": 10000000, "outstanding": 0 },
+  { "id": "C006", "name": "스트롱랩", "aliases": ["StrongLab", "스트롱 랩"], "type": "온라인 리셀러", "grade": "A", "contact": "한 MD", "email": "md@stronglab.example", "payment_terms": "월말 정산", "credit_limit": 20000000, "outstanding": 11500000 },
+  { "id": "C007", "name": "크로스핏 양천", "aliases": ["양천 크로스핏", "CF양천"], "type": "크로스핏 박스", "grade": "B", "contact": "오 코치", "email": "coach@cf-yangcheon.example", "payment_terms": "월말 정산", "credit_limit": 6000000, "outstanding": 1200000 },
+  { "id": "C008", "name": "영등포 구민체육센터", "aliases": ["영등포구민체육센터", "구민체육센터"], "type": "공공 체육시설", "grade": "B", "contact": "윤 주무관", "email": "sports@ydp-center.example", "payment_terms": "납품 후 30일", "credit_limit": 25000000, "outstanding": 3000000 }
+]

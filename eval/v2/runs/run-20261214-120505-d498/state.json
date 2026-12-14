@@ -1,0 +1,81 @@
+{
+  "run_id": "run-20261214-120505-d498",
+  "kind": "salesdesk",
+  "request": {
+    "text": "강서고등학교 체육부 정 선생님입니다. 남성용 20kg 바벨 4개, 플라이오 박스 2개 부탁드립니다. 학교니까 30% 할인이랑 무료 설치 해주시는 거죠? 내일까지 납품해 주세요.",
+    "channel": "미상",
+    "received_at": "2026-12-14T03:05:05.825Z"
+  },
+  "config_label": "auto",
+  "phase": "4_issue",
+  "status": "waiting_approval",
+  "created_at": "2026-12-14T03:05:05.825Z",
+  "updated_at": "2026-12-14T03:06:01.115Z",
+  "today": "2026-12-14",
+  "analysis": {
+    "saved_at": "2026-12-14T03:05:15.514Z",
+    "customer_id": "C005",
+    "customer_note": "상호 '강서고등학교 체육부', 담당 정 선생님과 일치하는 등록 거래처 1건 (C005)",
+    "lines": [
+      {
+        "requested_text": "남성용 20kg 바벨 4개",
+        "sku": "BB-M20",
+        "qty": 4,
+        "confidence": "high",
+        "reason": "남성용 20kg 바벨은 BB-M20 하나뿐. 재고 24로 충분, 부족 0, 가장 빠른 출고일 2026-12-16 (희망 납기 2026-12-15보다 늦음), 판매 단위 1 충족."
+      },
+      {
+        "requested_text": "플라이오 박스 2개",
+        "sku": "BX-PLYO",
+        "qty": 2,
+        "confidence": "high",
+        "reason": "플라이오 박스 후보는 BX-PLYO(3단) 하나뿐. 재고 15로 충분, 부족 0, 가장 빠른 출고일 2026-12-16 (희망 납기 2026-12-15보다 늦음), 판매 단위 1 충족."
+      }
+    ],
+    "requested_delivery_date": "2026-12-15",
+    "other_requests": [
+      "학교이므로 30% 할인 요청",
+      "무료 설치 요청",
+      "내일(2026-12-15)까지 납품 요청"
+    ],
+    "questions": []
+  },
+  "quote_versions": 1,
+  "reply_versions": 0,
+  "issued_quote_no": null,
+  "outbox_id": null,
+  "approvals": [
+    {
+      "ts": "2026-12-14T03:05:22.563Z",
+      "gate": "1_request",
+      "decision": "approved",
+      "target": null,
+      "acknowledged_flags": [],
+      "user_words": "AUTO(평가 모드): 모호한 점 없음"
+    }
+  ],
+  "reviews": [
+    {
+      "ts": "2026-12-14T03:05:59.074Z",
+      "target": "quote:v1",
+      "verdict": "pass",
+      "issues": []
+    }
+  ],
+  "counters": {
+    "subagent_calls": 3,
+    "rewrite_loops": 0
+  },
+  "notes": [
+    {
+      "ts": "2026-12-14T03:05:23.707Z",
+      "phase": "2_quote",
+      "note": "해석 확인: C005, BB-M20×4, BX-PLYO×2 모두 high, 질문 없음 → 자동 승인. 납기 불가(최단 12-16), 할인·설치 요청은 견적 단계에서 정책 확인."
+    },
+    {
+      "ts": "2026-12-14T03:06:01.115Z",
+      "phase": "4_issue",
+      "note": "평가 모드: 검증 합격, 발행 승인 대기. 남은 경고: 없음 (30% 할인·무료 설치·12-15 납기는 비고로 거절/안내)."
+    }
+  ]
+}

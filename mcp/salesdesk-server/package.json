@@ -1,0 +1,16 @@
+{
+  "name": "salesdesk-mcp-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "세일즈데스크 하네스의 도구를 노출하는 MCP 서버 (거래처·품목·재고 조회, 견적 계산·발행, 회신 발송함)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}

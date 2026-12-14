@@ -1,0 +1,76 @@
+{
+  "result": "**평가 모드 결과**\n\n- **실행 ID:** `run-20261214-120404-9n19`\n- **멈춘 지점:** 4단계 견적 발행 승인 대기(`waiting_approval`). 평가 모드라 발행하지 않았습니다.\n- **검증:** `quote:v1`이 한 번에 pass했습니다. 되돌림은 0회, 서브에이전트 호출은 3회입니다.\n- **견적 v1**\n  - 합계는 **1,747,900원**(공급가액 1,539,000원, 배송비 50,000원, 부가세 158,900원)입니다.\n  - 고무 바닥 매트(MT-RUB20)는 30장에 1,197,000원, 스피드 줄넘기(JR-SPD)는 20개에 342,000원입니다. 둘 다 12-16에 출고됩니다.\n  - B등급 할인 5%가 적용됐습니다. 여신은 한도 25,000,000원 안(견적 후 4,747,900원)이어서 경고는 없습니다.\n- **참고:** 두 품목 모두 10개 단위로만 판매해서 요청 수량(25장, 15개)이 30장, 20개로 올림됐습니다. 비고에는 적혀 있습니다. 실제 업무에서는 발행 승인 때 거래처에 이 변경을 확인받아야 합니다.",
+  "is_error": false,
+  "total_cost_usd": 0.3636307,
+  "duration_ms": 58336,
+  "num_turns": 12,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 32200,
+    "cache_read_input_tokens": 566203,
+    "output_tokens": 2868,
+    "output_tokens_details": {
+      "thinking_tokens": 81
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 32200,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 474,
+        "cache_read_input_tokens": 64820,
+        "cache_creation_input_tokens": 403,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 403
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 38,
+      "outputTokens": 5944,
+      "cacheReadInputTokens": 633986,
+      "cacheCreationInputTokens": 47605,
+      "webSearchRequests": 0,
+      "costUSD": 0.2902271,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 166,
+      "cacheCreationEphemeral5mInputTokens": 15405,
+      "cacheCreationEphemeral1hInputTokens": 32200,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-opus-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1423,
+      "cacheReadInputTokens": 21848,
+      "cacheCreationInputTokens": 8110,
+      "webSearchRequests": 0,
+      "costUSD": 0.0734036,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 132,
+      "cacheCreationEphemeral5mInputTokens": 8110,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": []
+}

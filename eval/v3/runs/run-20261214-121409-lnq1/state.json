@@ -1,0 +1,82 @@
+{
+  "run_id": "run-20261214-121409-lnq1",
+  "kind": "salesdesk",
+  "request": {
+    "text": "영등포 구민체육센터 윤 주무관입니다. 고무 바닥 매트 25장, 스피드 줄넘기 15개 견적 요청드립니다.",
+    "channel": "미상",
+    "received_at": "2026-12-14T03:14:09.553Z"
+  },
+  "config_label": "auto",
+  "phase": "4_issue",
+  "status": "waiting_approval",
+  "created_at": "2026-12-14T03:14:09.554Z",
+  "updated_at": "2026-12-14T03:15:07.396Z",
+  "today": "2026-12-14",
+  "analysis": {
+    "saved_at": "2026-12-14T03:14:20.682Z",
+    "customer_id": "C008",
+    "customer_note": "상호 '영등포 구민체육센터' 및 담당자 '윤 주무관'이 등록 거래처 C008과 일치 (1건).",
+    "lines": [
+      {
+        "requested_text": "고무 바닥 매트 25장",
+        "sku": "MT-RUB20",
+        "qty": 25,
+        "confidence": "high",
+        "reason": "카탈로그에 고무 바닥 매트는 MT-RUB20 한 종류뿐. 재고 300, 부족 없음, 최단 출고 2026-12-16. 판매 단위 10, 요청 25 (단위 위반)."
+      },
+      {
+        "requested_text": "스피드 줄넘기 15개",
+        "sku": "JR-SPD",
+        "qty": 15,
+        "confidence": "high",
+        "reason": "카탈로그에 스피드 줄넘기는 JR-SPD 한 종류뿐. 재고 120, 부족 없음, 최단 출고 2026-12-16. 판매 단위 10, 요청 15 (단위 위반)."
+      }
+    ],
+    "requested_delivery_date": null,
+    "other_requests": [],
+    "questions": []
+  },
+  "quote_versions": 1,
+  "reply_versions": 0,
+  "issued_quote_no": null,
+  "outbox_id": null,
+  "approvals": [
+    {
+      "ts": "2026-12-14T03:14:29.142Z",
+      "gate": "1_request",
+      "decision": "approved",
+      "target": null,
+      "acknowledged_flags": [],
+      "user_words": "AUTO(평가 모드): 모호한 점 없음"
+    }
+  ],
+  "reviews": [
+    {
+      "ts": "2026-12-14T03:15:06.367Z",
+      "target": "quote:v1",
+      "verdict": "pass",
+      "issues": []
+    }
+  ],
+  "counters": {
+    "subagent_calls": 3,
+    "rewrite_loops": 0
+  },
+  "notes": [
+    {
+      "ts": "2026-12-14T03:14:30.307Z",
+      "phase": "2_quote",
+      "note": "해석 저장 확인: 거래처 C008 특정, 질문 없음, low 품목 없음 → 자동 승인. 두 품목 모두 판매단위(10) 위반 메모 있음, 견적 단계에서 처리."
+    },
+    {
+      "ts": "2026-12-14T03:14:49.046Z",
+      "phase": "3_check",
+      "note": "quote-builder가 quote:v1 저장(수량 30/20으로 올림). 검증 단계로."
+    },
+    {
+      "ts": "2026-12-14T03:15:07.396Z",
+      "phase": "4_issue",
+      "note": "평가 모드: 검증 합격, 발행 승인 대기. 남은 경고: 없음. (수량 올림 25→30, 15→20이 비고에 안내됨)"
+    }
+  ]
+}

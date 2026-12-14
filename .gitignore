@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+**/runs/.current-run
+*.err
+runs/run-20261214-113305-6nqh/

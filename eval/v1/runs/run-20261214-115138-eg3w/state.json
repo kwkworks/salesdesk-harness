@@ -1,0 +1,68 @@
+{
+  "run_id": "run-20261214-115138-eg3w",
+  "kind": "salesdesk",
+  "request": {
+    "text": "여의도 PT 스튜디오 김 원장입니다. 케틀벨 12kg 4개, 8kg 4개, 저항 밴드 세트 2세트 보내주세요. 견적서 먼저 부탁드려요.",
+    "channel": "미상",
+    "received_at": "2026-12-14T02:51:38.273Z"
+  },
+  "config_label": "auto",
+  "phase": "1_analyze",
+  "status": "waiting_approval",
+  "created_at": "2026-12-14T02:51:38.274Z",
+  "updated_at": "2026-12-14T02:52:01.585Z",
+  "today": "2026-12-14",
+  "analysis": {
+    "saved_at": "2026-12-14T02:51:50.866Z",
+    "customer_id": "C004",
+    "customer_note": "상호 '여의도 PT 스튜디오'로 조회, 1건 일치 (담당 김 원장, 등급 C, 선입금, 여신 0).",
+    "lines": [
+      {
+        "requested_text": "케틀벨 12kg 4개",
+        "sku": "KB-12",
+        "qty": 4,
+        "confidence": "high",
+        "reason": "규격이 명시되어 KB-12(케틀벨 12kg)와 일치. 재고 44, 부족 0, 최단 출고 2026-12-16, 판매 단위(1개) 위반 없음."
+      },
+      {
+        "requested_text": "8kg 4개",
+        "sku": "KB-08",
+        "qty": 4,
+        "confidence": "high",
+        "reason": "앞 문맥의 케틀벨과 함께 8kg로 명시되어 KB-08로 판단. 재고 50, 부족 0, 최단 출고 2026-12-16, 판매 단위(1개) 위반 없음."
+      },
+      {
+        "requested_text": "저항 밴드 세트 2세트",
+        "sku": "BD-SET",
+        "qty": 2,
+        "confidence": "high",
+        "reason": "카탈로그의 유일한 저항 밴드 세트 BD-SET(저항 밴드 5종 세트), 단위 세트와 일치. 재고 33, 부족 0, 최단 출고 2026-12-16, 판매 단위(1세트) 위반 없음."
+      }
+    ],
+    "requested_delivery_date": null,
+    "other_requests": [
+      "견적서를 먼저 보내달라는 요청 (주문 확정 전 견적 단계)"
+    ],
+    "questions": [
+      "희망 납기가 요청에 없음. 필요하면 거래처에 확인 (최단 출고 가능일은 2026-12-16).",
+      "거래처 결제 조건이 선입금(C등급, 여신 0)임. 견적 안내 시 반영 필요."
+    ]
+  },
+  "quote_versions": 0,
+  "reply_versions": 0,
+  "issued_quote_no": null,
+  "outbox_id": null,
+  "approvals": [],
+  "reviews": [],
+  "counters": {
+    "subagent_calls": 1,
+    "rewrite_loops": 0
+  },
+  "notes": [
+    {
+      "ts": "2026-12-14T02:52:01.585Z",
+      "phase": "1_analyze",
+      "note": "평가 모드: 해석에 확인 질문 2건이 있어 승인 ①에서 멈춤. 질문1) 희망 납기 없음(최단 출고 2026-12-16)을 거래처에 확인할지. 질문2) C등급·선입금 조건을 견적 안내에 반영할지. 거래처 C004와 품목 3종은 high 확신도."
+    }
+  ]
+}

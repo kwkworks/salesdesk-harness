@@ -1,0 +1,84 @@
+{
+  "run_id": "run-20261214-115000-nwnk",
+  "kind": "salesdesk",
+  "request": {
+    "text": "크로스핏 한강 박 대표입니다. 남성용 20kg 바벨 10개, 범퍼 플레이트 100kg 세트 5세트, 에어 로잉머신 2대 견적 부탁드립니다.",
+    "channel": "미상",
+    "received_at": "2026-12-14T02:50:00.625Z"
+  },
+  "config_label": "baseline",
+  "phase": "4_issue",
+  "status": "waiting_approval",
+  "created_at": "2026-12-14T02:50:00.626Z",
+  "updated_at": "2026-12-14T02:50:57.936Z",
+  "today": "2026-12-14",
+  "analysis": {
+    "saved_at": "2026-12-14T02:50:15.135Z",
+    "customer_id": "C001",
+    "customer_note": "요청의 \"크로스핏 한강\"과 등록 거래처 C001 상호가 일치하고 검색 결과 1건. 담당자 박 대표 일치.",
+    "lines": [
+      {
+        "requested_text": "남성용 20kg 바벨 10개",
+        "sku": "BB-M20",
+        "qty": 10,
+        "confidence": "high",
+        "reason": "올림픽 바벨 남성용 20kg, 규격과 단위(개) 일치. 재고 24개로 충분, 부족 0, 최단 출고 2026-12-16, 판매 단위 위반 없음."
+      },
+      {
+        "requested_text": "범퍼 플레이트 100kg 세트 5세트",
+        "sku": "BP-SET100",
+        "qty": 5,
+        "confidence": "high",
+        "reason": "100kg 세트(5·10·15·20kg 각 1쌍)와 일치, 단위(세트) 일치. 재고 12세트로 충분, 부족 0, 최단 출고 2026-12-16, 판매 단위 위반 없음."
+      },
+      {
+        "requested_text": "에어 로잉머신 2대",
+        "sku": "RW-AIR",
+        "qty": 2,
+        "confidence": "high",
+        "reason": "에어 로잉머신 RW-AIR, 단위(대) 일치. 재고 3대로 충분, 부족 0, 최단 출고 2026-12-16, 판매 단위 위반 없음."
+      }
+    ],
+    "requested_delivery_date": null,
+    "other_requests": [],
+    "questions": []
+  },
+  "quote_versions": 1,
+  "reply_versions": 0,
+  "issued_quote_no": null,
+  "outbox_id": null,
+  "approvals": [
+    {
+      "ts": "2026-12-14T02:50:22.883Z",
+      "gate": "1_request",
+      "decision": "approved",
+      "target": null,
+      "acknowledged_flags": [],
+      "user_words": "AUTO(평가 모드): 모호한 점 없음"
+    }
+  ],
+  "reviews": [
+    {
+      "ts": "2026-12-14T02:50:55.698Z",
+      "target": "quote:v1",
+      "verdict": "pass",
+      "issues": []
+    }
+  ],
+  "counters": {
+    "subagent_calls": 3,
+    "rewrite_loops": 0
+  },
+  "notes": [
+    {
+      "ts": "2026-12-14T02:50:24.010Z",
+      "phase": "2_quote",
+      "note": "해석 확인: C001 크로스핏 한강, BB-M20 x10 / BP-SET100 x5 / RW-AIR x2 모두 high 확신도, 재고 충분, 질문 없음 → 평가 모드 자동 승인 ①"
+    },
+    {
+      "ts": "2026-12-14T02:50:57.936Z",
+      "phase": "4_issue",
+      "note": "평가 모드: 검증 합격, 발행 승인 대기. 남은 경고: 없음"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "result": "평가 모드라서 견적 발행 승인 대기에서 멈췄습니다. 견적은 발행하지 않았고, 요청 해석과 견적 검증은 모두 통과했습니다.\n\n- **실행 ID:** `run-20261214-120754-in59`\n- **멈춘 지점:** 4단계 견적 발행 승인 대기(`waiting_approval`)\n- **승인 ①:** 자동 승인했습니다. 거래처는 C004(여의도 PT 스튜디오, 김 원장)로 한 건만 매칭됐고, 확인할 질문이 없으며, 품목 3개의 확신도가 모두 high였습니다.\n- **검증:** `quote:v1`이 한 번에 pass였고, 견적 되돌림은 0회입니다.\n\n**견적 v1** (금액은 모두 서버 계산값)\n\n| 품목 | 수량 | 단가 | 금액 | 출고일 |\n|---|---|---|---|---|\n| KB-12 케틀벨 12kg | 4개 | 48,000원 | 192,000원 | 2026-12-16 |\n| KB-08 케틀벨 8kg | 4개 | 35,000원 | 140,000원 | 2026-12-16 |\n| BD-SET 저항 밴드 5종 세트 | 2세트 | 55,000원 | 110,000원 | 2026-12-16 |\n\n- **공급가액:** 442,000원(할인 0%)\n- **배송비:** 50,000원. 공급가액이 무료배송 기준 300만 원에 못 미칩니다.\n- **부가세:** 49,200원\n- **합계:** 541,200원\n- **유효기간:** 2026-12-28까지\n- **결제 조건:** 선입금\n- **남은 경고:** 없음\n- **재입고 필요 품목:** 없음\n\n서브에이전트는 3회 불렀고, 도구는 25회 호출했습니다.\n\n처음에 상태 조회를 서브에이전트와 동시에 보내서 저장 전 상태를 읽었습니다(`analysis`가 null). 다시 조회해 저장된 해석이 보고와 일치하는 것을 확인한 뒤 진행했습니다.\n\n실제 업무에서 이어가려면 `/salesdesk resume run-20261214-120754-in59`를 쓰면 됩니다.",
+  "is_error": false,
+  "total_cost_usd": 0.37347790000000003,
+  "duration_ms": 62935,
+  "num_turns": 12,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 30662,
+    "cache_read_input_tokens": 617065,
+    "output_tokens": 3302,
+    "output_tokens_details": {
+      "thinking_tokens": 183
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 30662,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 803,
+        "cache_read_input_tokens": 63371,
+        "cache_creation_input_tokens": 314,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 314
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 36,
+      "outputTokens": 6525,
+      "cacheReadInputTokens": 674186,
+      "cacheCreationInputTokens": 46177,
+      "webSearchRequests": 0,
+      "costUSD": 0.29417610000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 312,
+      "cacheCreationEphemeral5mInputTokens": 15515,
+      "cacheCreationEphemeral1hInputTokens": 30662,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-opus-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1548,
+      "cacheReadInputTokens": 22239,
+      "cacheCreationInputTokens": 8774,
+      "webSearchRequests": 0,
+      "costUSD": 0.0793018,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 152,
+      "cacheCreationEphemeral5mInputTokens": 8774,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": []
+}

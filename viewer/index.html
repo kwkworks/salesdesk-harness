@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세일즈데스크 실행 로그</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --ink: #1d1d1b; --sub: #6b6a65; --line: #e2e0d8;
+    --accent: #1f5f4a; --accent-soft: #e4efe9; --warn: #9a5b00; --warn-soft: #fbefd8;
+    --bad: #a12b2b; --bad-soft: #f7e3e1; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17181a; --card: #202225; --ink: #ecebe6; --sub: #a3a29b; --line: #33363a;
+      --accent: #7fc8a9; --accent-soft: #1f3a30; --warn: #e6b566; --warn-soft: #3a2f18; --bad: #ef9a9a; --bad-soft: #3d2222; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 "Pretendard", "Malgun Gothic", system-ui, sans-serif; }
+  header { padding: 20px 24px 0; max-width: 1180px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 2px; }
+  header p { margin: 0; color: var(--sub); font-size: 13px; }
+  nav { display: flex; gap: 4px; margin-top: 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  nav button { background: none; border: 0; padding: 10px 14px; font: inherit; color: var(--sub); cursor: pointer; border-bottom: 2px solid transparent; }
+  nav button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+  nav button:focus-visible, .run-row:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+  h2 { font-size: 16px; margin: 0 0 10px; }
+  h3 { font-size: 14px; margin: 18px 0 8px; color: var(--sub); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--sub); font-weight: 600; white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  .run-row { cursor: pointer; }
+  .run-row:hover { background: var(--accent-soft); }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; white-space: nowrap; background: var(--line); }
+  .tag.ok { background: var(--accent-soft); color: var(--accent); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.bad { background: var(--bad-soft); color: var(--bad); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 4px; }
+  .stat { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .stat b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; word-break: break-all; }
+  .stat span { color: var(--sub); font-size: 12px; }
+  code, pre { font-family: var(--mono); font-size: 12px; }
+  pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px; margin: 6px 0 0; max-height: 420px; overflow: auto; }
+  details { border-bottom: 1px solid var(--line); }
+  details > :not(summary) { margin-left: 4px; }
+  summary { cursor: pointer; padding: 7px 4px; display: grid; grid-template-columns: 76px 110px 1fr 70px 50px; gap: 8px; align-items: center; font-size: 13px; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary .t { color: var(--sub); font-family: var(--mono); font-size: 12px; }
+  summary .tool { font-family: var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar { height: 8px; background: var(--accent); border-radius: 4px; min-width: 2px; }
+  .muted { color: var(--sub); }
+  .back { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; color: var(--ink); cursor: pointer; font: inherit; font-size: 13px; margin-bottom: 12px; }
+  a { color: var(--accent); }
+  .empty { color: var(--sub); padding: 20px 0; text-align: center; }
+  .text { white-space: pre-wrap; font-size: 13.5px; }
+  .flag { margin: 4px 0; font-size: 13px; }
+  .small { font-size: 12.5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>세일즈데스크 실행 로그</h1>
+  <p>영업관리 업무 에이전트 하네스의 실행 기록. 에이전트의 보고가 아니라 실제로 저장된 파일을 보여줍니다. <span id="gen"></span></p>
+  <nav role="tablist">
+    <button role="tab" data-tab="runs" aria-selected="true">실행 목록</button>
+    <button role="tab" data-tab="issued" aria-selected="false">발행 견적·발송함</button>
+    <button role="tab" data-tab="eval" aria-selected="false">평가</button>
+  </nav>
+</header>
+<main id="main"></main>
+<script src="data.js"></script>
+<script>
+const D = Object.assign({ runs: [], issued: [], outbox: [], scores: [], generated_at: null }, window.SALESDESK_DATA || {});
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ms = (v) => (v == null ? "—" : v >= 60000 ? (v / 60000).toFixed(1) + "분" : v >= 1000 ? (v / 1000).toFixed(1) + "초" : v + "ms");
+const usd = (v) => (v == null ? "—" : "$" + Number(v).toFixed(2));
+const num = (v) => (v == null ? "—" : Number(v).toLocaleString("ko-KR"));
+const won = (v) => (v == null ? "—" : Number(v).toLocaleString("ko-KR") + "원");
+const time = (iso) => (iso ? new Date(iso).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "—");
+const cut = (s, n) => { s = String(s ?? ""); return s.length > n ? s.slice(0, n) + "…" : s; };
+const STATUS = { completed: ["완료", "ok"], running: ["진행 중", "warn"], waiting_approval: ["승인 대기", "warn"], stopped_limit: ["한도 초과 중단", "bad"], failed: ["실패", "bad"], cancelled: ["취소", ""] };
+const statusTag = (s) => { const [t, c] = STATUS[s] || [s, ""]; return `<span class="tag ${c}">${esc(t)}</span>`; };
+const GATE = { "1_request": "① 요청 해석", "2_quote": "② 견적 발행", "3_reply": "③ 회신 발송" };
+const SEV = { block: ["bad", "고쳐야 함"], ack: ["warn", "승인 필요"], info: ["", "안내"] };
+const CONF = { high: "ok", medium: "warn", low: "bad" };
+const tokensOf = (u) => (u ? (u.input_tokens || 0) + (u.output_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0) : null);
+const runTokens = (r) => { const t = r.trace.filter((e) => e.tool === "SubagentStop" && e.usage).map((e) => tokensOf(e.usage)); return t.length ? t.reduce((a, b) => a + b, 0) : null; };
+const latestQuote = (r) => r.quotes[r.quotes.length - 1] || null;
+const runTotal = (r) => r.issued?.total ?? latestQuote(r)?.calc?.total ?? null;
+const runCustomer = (r) => r.issued?.customer_label ?? latestQuote(r)?.customer_label ?? r.state.analysis?.customer_note ?? "—";
+const reviewOf = (r, target) => (r.state.reviews || []).filter((x) => x.target === target).pop();
+const reviewTag = (rv) => (rv ? `<span class="tag ${rv.verdict === "pass" ? "ok" : "bad"}">검증 ${rv.verdict === "pass" ? "합격" : "불합격"}</span>` : '<span class="tag">검증 전</span>');
+const issuesHtml = (rv) => (rv?.issues?.length ? `<h3>검증 지적</h3>${rv.issues.map((x) => `<p class="flag"><span class="tag bad">${esc(x.type)}</span> "${esc(x.quote)}" — ${esc(x.reason)}</p>`).join("")}` : "");
+
+document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => show(b.dataset.tab)));
+function show(tab, arg) {
+  document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === tab || (tab === "run" && b.dataset.tab === "runs"))));
+  ({ runs: viewRuns, run: viewRun, issued: viewIssued, eval: viewEval })[tab](arg);
+  window.scrollTo(0, 0);
+}
+
+function viewRuns() {
+  if (!D.runs.length) { $("#main").innerHTML = '<div class="card empty">아직 실행 기록이 없습니다. <code>/salesdesk</code>를 실행한 뒤 <code>node scripts/build-viewer.mjs</code>를 돌리세요.</div>'; return; }
+  $("#main").innerHTML = `<div class="card"><h2>실행 ${D.runs.length}건</h2><div class="scroll"><table>
+    <thead><tr><th>시작</th><th>구분</th><th>요청</th><th>상태</th><th>거래처</th><th class="num">견적 버전</th><th class="num">합계</th><th>발행 번호</th><th>발송함</th><th class="num">소요</th><th class="num">비용</th></tr></thead>
+    <tbody>${D.runs.map((r, i) => `<tr class="run-row" tabindex="0" data-i="${i}">
+      <td>${time(r.state.created_at)}</td><td>${esc(r.source)}${r.headless ? "<br><span class='muted'>" + esc(r.headless.scenario) + "</span>" : ""}</td>
+      <td>${esc(cut(r.state.request?.text, 60))}<br><code class="muted">${esc(r.run_id)}</code></td><td>${statusTag(r.state.status)}</td>
+      <td>${esc(cut(runCustomer(r), 24))}</td><td class="num">${r.quotes.length}</td><td class="num">${won(runTotal(r))}</td>
+      <td>${r.issued ? `<code>${esc(r.issued.quote_no)}</code>${r.issued.cancelled ? ' <span class="tag bad">취소</span>' : ""}` : "—"}</td>
+      <td>${r.outbox ? `<code>${esc(r.outbox.outbox_id)}</code>` : "—"}</td>
+      <td class="num">${ms(r.wall_ms)}</td><td class="num">${usd(r.headless?.cost_usd)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="muted small" style="margin:10px 0 0">행을 누르면 단계별 도구 호출 기록을 봅니다. 비용은 헤드리스로 실행한 평가 건에만 기록됩니다.</p></div>`;
+  document.querySelectorAll(".run-row").forEach((tr) => {
+    const go = () => show("run", +tr.dataset.i);
+    tr.addEventListener("click", go);
+    tr.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+  });
+}
+
+function quoteHtml(r, q) {
+  const c = q.calc || {}, d = c.discount || {}, lines = c.lines || [], flags = c.flags || [], restock = c.restock_suggestions || [];
+  const rv = reviewOf(r, `quote:v${q.version}`);
+  return `<details${q.version === r.quotes.length ? " open" : ""}><summary style="grid-template-columns:90px 1fr 130px 110px"><code>quote:v${esc(q.version)}</code>
+    <span>${esc(q.customer_label ?? "")} · ${time(q.saved_at)}</span><span class="t" style="text-align:right">${won(c.total)}</span><span>${reviewTag(rv)}</span></summary>
+    <div class="scroll"><table><thead><tr><th>품목 코드</th><th>품목</th><th class="num">수량</th><th class="num">정가 단가</th><th class="num">공급가액</th><th>출고 예정일</th><th>메모</th></tr></thead><tbody>
+    ${lines.map((l) => `<tr><td><code>${esc(l.sku)}</code></td><td>${esc(l.name ?? "(카탈로그에 없음)")}${l.substitute_for ? `<br><span class="tag warn">대체 제안</span> <span class="muted">원래 요청: ${esc(l.substitute_for)}</span>` : ""}</td>
+      <td class="num">${num(l.qty)}${esc(l.unit ?? "")}${l.short_qty ? `<br><span class="muted">부족 ${num(l.short_qty)}</span>` : ""}</td><td class="num">${won(l.unit_price)}</td><td class="num">${won(l.amount)}</td>
+      <td>${esc(l.ship_date ?? "—")}</td><td>${esc(l.note ?? "")}</td></tr>`).join("") || '<tr><td colspan="7" class="empty">품목 없음</td></tr>'}</tbody></table></div>
+    <div class="scroll"><table style="max-width:460px;margin-top:8px"><tbody>
+      <tr><td>정가 합계</td><td class="num">${won(c.list_subtotal)}</td></tr>
+      <tr><td>할인율</td><td class="num">${esc(d.total_pct ?? 0)}% <span class="muted">(등급 ${esc(d.grade_pct ?? 0)} + 물량 ${esc(d.volume_pct ?? 0)} + 추가 ${esc(d.extra_pct ?? 0)})</span></td></tr>
+      <tr><td>공급가액</td><td class="num">${won(c.supply_amount)}</td></tr>
+      <tr><td>배송비</td><td class="num">${won(c.shipping_fee)}</td></tr>
+      <tr><td>부가세</td><td class="num">${won(c.vat)}</td></tr>
+      <tr><td><b>합계</b></td><td class="num"><b>${won(c.total)}</b></td></tr>
+      ${c.credit ? `<tr><td>여신</td><td class="num">미수금 ${won(c.credit.outstanding)} / 한도 ${won(c.credit.limit)}<br><span class="muted">이 견적 후 ${won(c.credit.after_this_quote)} · ${esc(c.credit.payment_terms)}</span></td></tr>` : ""}
+      ${q.payment_note ? `<tr><td>결제 조건 제시</td><td>${esc(q.payment_note)}</td></tr>` : ""}
+      ${q.extra_discount_reason ? `<tr><td>추가 할인 사유</td><td>${esc(q.extra_discount_reason)}</td></tr>` : ""}
+    </tbody></table></div>
+    <h3>경고</h3>${flags.length ? flags.map((f) => { const [cls, label] = SEV[f.severity] || ["", f.severity]; return `<p class="flag"><span class="tag ${cls}">${esc(label)}</span> <code>${esc(f.code)}</code> ${esc(f.message)}</p>`; }).join("") : '<p class="muted small">경고 없음</p>'}
+    ${q.notes?.length ? `<h3>비고 (거래처 안내)</h3>${q.notes.map((n) => `<p class="flag">· ${esc(n)}</p>`).join("")}` : ""}
+    ${restock.length ? `<h3>재입고 제안</h3><div class="scroll"><table><thead><tr><th>품목</th><th class="num">부족 수량</th><th>공급사</th><th>입고 예정으로 해결</th><th class="num">리드타임</th></tr></thead><tbody>
+      ${restock.map((x) => `<tr><td><code>${esc(x.sku)}</code> ${esc(x.name)}</td><td class="num">${num(x.short_qty)}</td><td>${esc(x.supplier)}</td><td>${x.covered_by_incoming ? "예" : "아니오 (발주 필요)"}</td><td class="num">${esc(x.lead_time_days)}일</td></tr>`).join("")}</tbody></table></div>` : ""}
+    ${issuesHtml(rv)}
+    <br></details>`;
+}
+
+function viewRun(i) {
+  const r = D.runs[i], s = r.state, a = s.analysis;
+  const byStage = {};
+  for (const e of r.trace) { const g = (byStage[e.stage] ??= { n: 0, ms: 0, fail: 0 }); g.n++; g.ms += e.duration_ms || 0; if (!e.ok) g.fail++; }
+  const maxMs = Math.max(1, ...Object.values(byStage).map((g) => g.ms));
+  const agents = r.trace.filter((e) => e.tool === "SubagentStop");
+  const t0 = r.trace.length ? new Date(r.trace[0].ts).getTime() : 0;
+  $("#main").innerHTML = `<button class="back" id="back">← 실행 목록</button>
+  <div class="card"><h2>거래처 요청 원문</h2>
+    <p class="muted" style="margin:0 0 10px"><code>${esc(r.run_id)}</code> · ${esc(r.source)} · ${time(s.created_at)} · ${statusTag(s.status)} · 단계 <code>${esc(s.phase)}</code> · 세팅 <code>${esc(s.config_label)}</code> · 채널 ${esc(s.request?.channel ?? "—")} · 기준일 ${esc(s.today ?? "—")}</p>
+    <div class="text">${esc(s.request?.text)}</div>
+    <div class="stats" style="margin-top:14px">
+      <div class="stat"><b>${r.quotes.length}</b><span>견적 버전</span></div>
+      <div class="stat"><b>${won(runTotal(r))}</b><span>합계 (${r.issued ? "발행 견적" : "최신 초안"})</span></div>
+      <div class="stat"><b>${esc(r.issued?.quote_no ?? "—")}</b><span>발행 번호${r.issued?.cancelled ? " (취소됨)" : ""}</span></div>
+      <div class="stat"><b>${esc(r.outbox?.outbox_id ?? "—")}</b><span>발송함 ID</span></div>
+      <div class="stat"><b>${ms(r.wall_ms)}</b><span>소요 시간</span></div>
+      <div class="stat"><b>${num(runTokens(r))}</b><span>서브에이전트 토큰</span></div>
+      <div class="stat"><b>${usd(r.headless?.cost_usd)}</b><span>비용</span></div>
+      <div class="stat"><b>${esc(s.counters?.subagent_calls ?? 0)} · ${esc(s.counters?.rewrite_loops ?? 0)}</b><span>서브에이전트 · 되돌림</span></div>
+    </div></div>
+
+  <div class="card"><h2>단계별 소요 (어디가 병목인가)</h2>${r.trace.length ? `<div class="scroll"><table>
+    <thead><tr><th>단계</th><th class="num">호출</th><th class="num">실패</th><th class="num">도구 시간 합계</th><th style="width:40%"></th></tr></thead>
+    <tbody>${Object.entries(byStage).sort().map(([k, g]) => `<tr><td>${esc(k)}</td><td class="num">${g.n}</td><td class="num">${g.fail}</td><td class="num">${ms(g.ms)}</td><td><div class="bar" style="width:${(g.ms / maxMs) * 100}%"></div></td></tr>`).join("")}</tbody></table></div>` : '<p class="empty">기록 없음</p>'}
+    ${agents.length ? `<h3>서브에이전트별 토큰·시간</h3><div class="scroll"><table><thead><tr><th>에이전트</th><th>모델</th><th class="num">입력</th><th class="num">출력</th><th class="num">캐시 읽기</th><th class="num">소요</th></tr></thead><tbody>
+      ${agents.map((x) => `<tr><td>${esc(x.agent ?? "—")}</td><td><code>${esc(x.model ?? "—")}</code></td><td class="num">${num(x.usage ? (x.usage.input_tokens || 0) + (x.usage.cache_creation_input_tokens || 0) : null)}</td><td class="num">${num(x.usage?.output_tokens)}</td><td class="num">${num(x.usage?.cache_read_input_tokens)}</td><td class="num">${ms(x.agent_duration_ms)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="muted small" style="margin:10px 0 0">이 실행에는 서브에이전트별 토큰 기록이 없습니다.</p>'}
+  </div>
+
+  <div class="card"><h2>사람 승인 기록</h2>${s.approvals?.length ? `<div class="scroll"><table><thead><tr><th>시각</th><th>지점</th><th>결정</th><th>대상</th><th>확인한 경고</th><th>사용자가 답한 말</th></tr></thead><tbody>
+    ${s.approvals.map((x) => `<tr><td>${time(x.ts)}</td><td>${esc(GATE[x.gate] ?? x.gate)}</td><td><span class="tag ${x.decision === "rejected" ? "bad" : "ok"}">${esc(x.decision)}</span></td><td><code>${esc(x.target ?? "")}</code></td><td>${(x.acknowledged_flags || []).map((f) => `<span class="tag warn">${esc(f)}</span>`).join(" ")}</td><td>${esc(x.user_words)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="empty">기록 없음</p>'}
+    ${s.notes?.length ? `<h3>오케스트레이터의 판단 메모</h3>${s.notes.map((n) => `<p class="flag"><code class="muted">${esc(n.phase)}</code> ${esc(n.note)}</p>`).join("")}` : ""}
+  </div>
+
+  <div class="card"><h2>요청 해석</h2>${a ? `
+    <p style="margin:0 0 8px"><b>거래처</b> ${a.customer_id ? `<code>${esc(a.customer_id)}</code>` : '<span class="tag warn">미등록</span>'} ${esc(a.customer_note)} · <b>희망 납기</b> ${esc(a.requested_delivery_date ?? "없음")}</p>
+    <div class="scroll"><table><thead><tr><th>요청 표현</th><th>품목 코드</th><th class="num">수량</th><th>확신도</th><th>근거</th></tr></thead><tbody>
+    ${(a.lines || []).map((l) => `<tr><td>${esc(l.requested_text)}</td><td>${l.sku ? `<code>${esc(l.sku)}</code>` : '<span class="tag bad">취급 안 함</span>'}</td><td class="num">${num(l.qty)}</td><td><span class="tag ${CONF[l.confidence] ?? ""}">${esc(l.confidence)}</span></td><td>${esc(l.reason)}</td></tr>`).join("")}</tbody></table></div>
+    ${a.other_requests?.length ? `<h3>기타 요청</h3>${a.other_requests.map((x) => `<p class="flag">· ${esc(x)}</p>`).join("")}` : ""}
+    ${a.questions?.length ? `<h3>사람에게 확인할 점</h3>${a.questions.map((x) => `<p class="flag"><span class="tag warn">질문</span> ${esc(x)}</p>`).join("")}` : ""}` : '<p class="empty">저장된 해석 없음</p>'}</div>
+
+  <div class="card"><h2>견적 초안 ${r.quotes.length}개 버전 (실제 저장 내용)</h2>${r.quotes.length ? r.quotes.map((q) => quoteHtml(r, q)).join("") : '<p class="empty">견적 초안 없음</p>'}
+    ${r.issued ? `<h3>발행된 견적서 ${esc(r.issued.quote_no)}${r.issued.cancelled ? " (취소됨)" : ""}</h3><pre>${esc(r.issued.markdown)}</pre>` : ""}</div>
+
+  <div class="card"><h2>회신 메일 초안 ${r.replies.length}개 버전</h2>${r.replies.length ? r.replies.map((p) => { const rv = reviewOf(r, `reply:v${p.version}`); const sent = r.outbox && p.version === r.replies.length;
+    return `<details${p.version === r.replies.length ? " open" : ""}><summary style="grid-template-columns:90px 1fr 110px 130px"><code>reply:v${esc(p.version)}</code><span>${esc(p.subject)}</span><span>${reviewTag(rv)}</span>
+      <span>${sent ? `<span class="tag ok">발송함 ${esc(r.outbox.outbox_id)}</span>` : '<span class="tag">미저장</span>'}</span></summary>
+      ${issuesHtml(rv)}<h3>본문</h3><div class="text">${esc(sent ? r.outbox.body : p.body)}</div>${sent && r.outbox.edited_by_user ? '<p class="muted small">사용자가 직접 수정한 본문입니다.</p>' : ""}<br></details>`; }).join("") : '<p class="empty">회신 초안 없음</p>'}</div>
+
+  <div class="card"><h2>도구 호출 기록 ${r.trace.length}건</h2>
+    <p class="muted small" style="margin:0 0 6px">시작 후 경과 · 단계 · 도구 · 소요 · 결과. 줄을 누르면 입력과 결과 요약을 봅니다.</p>
+    ${r.trace.map((e) => `<details><summary><span class="t">+${((new Date(e.ts).getTime() - t0) / 1000).toFixed(1)}s</span><span class="muted">${esc(e.stage)}</span>
+      <span class="tool">${esc(e.tool)}${e.agent ? " · " + esc(e.agent) : e.input?.subagent ? " · " + esc(e.input.subagent) : e.input?.query ? " · " + esc(e.input.query) : e.input?.target ? " · " + esc(e.input.target) : ""}</span>
+      <span class="t" style="text-align:right">${ms(e.duration_ms ?? e.agent_duration_ms)}</span><span class="tag ${e.ok ? "ok" : "bad"}">${e.ok ? "성공" : "실패"}</span></summary>
+      <pre>${esc(JSON.stringify({ input: e.input, usage: e.usage, output_summary: e.output_summary }, null, 2))}</pre></details>`).join("") || '<p class="empty">기록 없음</p>'}</div>
+  ${r.headless?.final_report ? `<div class="card"><h2>에이전트의 최종 보고 (참고용)</h2><p class="muted small" style="margin:0">에이전트가 한 말입니다. 실제 결과는 위의 저장 내용으로 확인하세요.</p><pre>${esc(r.headless.final_report)}</pre></div>` : ""}`;
+  $("#back").addEventListener("click", () => show("runs"));
+}
+
+function viewIssued() {
+  const q = D.issued, o = D.outbox;
+  $("#main").innerHTML = `<div class="card"><h2>발행 견적 ${q.length}건</h2>${q.length ? q.map((x) => `<details><summary style="grid-template-columns:120px 1fr 130px 110px"><code>${esc(x.quote_no)}</code>
+      <span><b>${esc(x.customer_label)}</b> <span class="muted">· ${time(x.issued_at)} · ${esc(x.source)}</span></span><span class="t" style="text-align:right">${won(x.total)}</span>
+      <span>${x.cancelled ? '<span class="tag bad">취소됨</span>' : '<span class="tag ok">유효</span>'}</span></summary>
+      <p class="muted small"><code>${esc(x.run_id)}</code>${x.acknowledged_flags?.length ? " · 사용자가 확인한 경고: " + x.acknowledged_flags.map(esc).join(", ") : ""}${x.cancel_reason ? " · 취소 사유: " + esc(x.cancel_reason) : ""}</p>
+      <pre>${esc(x.markdown)}</pre><br></details>`).join("") : '<p class="empty">아직 발행된 견적이 없습니다. 견적은 검증 합격과 사용자 승인을 모두 거친 초안만 발행됩니다.</p>'}</div>
+  <div class="card"><h2>발송함 ${o.length}건</h2><p class="muted small" style="margin:0 0 6px">발송함에 넣은 것은 실제 발송이 아닙니다. 사람이 직접 보냅니다.</p>${o.length ? o.map((x) => `<details><summary style="grid-template-columns:100px 1fr 120px 190px"><code>${esc(x.outbox_id)}</code>
+      <span><b>${esc(x.subject)}</b><br><span class="muted">받는 사람: ${esc(x.to_name ?? "")} ${x.to ? "&lt;" + esc(x.to) + "&gt;" : "(주소 미등록)"}</span></span><span><code>${esc(x.quote_no)}</code></span><span><span class="tag warn">${esc(x.status)}</span></span></summary>
+      <p class="muted small">${time(x.saved_at)} · ${esc(x.source)} · <code>${esc(x.run_id)}</code> · ${x.edited_by_user ? "사용자가 수정함" : "초안 그대로"} · 첨부 <code>${esc(x.attachment)}</code></p>
+      <div class="text">${esc(x.body)}</div><br></details>`).join("") : '<p class="empty">발송함이 비어 있습니다.</p>'}</div>`;
+}
+
+function viewEval() {
+  if (!D.scores.length) { $("#main").innerHTML = '<div class="card empty">아직 평가 점수가 없습니다. 평가 세트를 실행해 <code>eval/&lt;세팅&gt;/score.json</code>을 만든 뒤 <code>node scripts/build-viewer.mjs</code>를 돌리세요.</div>'; return; }
+  const avg = (xs) => { xs = xs.filter((v) => v != null); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null; };
+  const summary = `<div class="card"><h2>세팅별 요약</h2><div class="scroll"><table><thead><tr><th>세팅</th><th>채점 시각</th><th class="num">시나리오</th><th class="num">통과</th><th class="num">통과율</th><th class="num">평균 비용</th><th class="num">평균 소요</th></tr></thead><tbody>
+    ${D.scores.map((sc) => { const xs = sc.scenarios || [], p = xs.filter((x) => x.pass).length; const c = avg(xs.map((x) => x.cost_usd)), w = avg(xs.map((x) => x.wall_ms));
+      return `<tr><td><b>${esc(sc.setting)}</b></td><td>${time(sc.scored_at)}</td><td class="num">${xs.length}</td><td class="num">${p}</td><td class="num">${xs.length ? Math.round((p / xs.length) * 100) + "%" : "—"}</td><td class="num">${usd(c)}</td><td class="num">${ms(w == null ? null : Math.round(w))}</td></tr>`; }).join("")}</tbody></table></div></div>`;
+  const detail = D.scores.map((sc) => `<div class="card"><h2>${esc(sc.setting)} 시나리오별 결과</h2><div class="scroll"><table><thead><tr><th>ID</th><th>유형</th><th>기대 결과</th><th>실제 결과</th><th>판정</th><th>실패한 점검</th><th class="num">비용</th><th class="num">소요</th></tr></thead><tbody>
+    ${(sc.scenarios || []).map((x) => { const bad = (x.checks || []).filter((c) => !c.pass);
+      return `<tr><td><code>${esc(x.id)}</code>${x.run_id ? `<br><code class="muted">${esc(x.run_id)}</code>` : ""}</td><td>${esc(x.type)}</td><td>${esc(x.expected_outcome)}</td><td>${esc(x.actual_outcome)}</td>
+        <td><span class="tag ${x.pass ? "ok" : "bad"}">${x.pass ? "통과" : "실패"}</span><br><span class="muted small">${(x.checks || []).filter((c) => c.pass).length}/${(x.checks || []).length} 점검</span></td>
+        <td>${bad.length ? bad.map((c) => `<p class="flag"><span class="tag bad">${esc(c.name)}</span> ${esc(c.detail ?? "")}</p>`).join("") : '<span class="muted">—</span>'}</td>
+        <td class="num">${usd(x.cost_usd)}</td><td class="num">${ms(x.wall_ms)}</td></tr>`; }).join("") || '<tr><td colspan="8" class="empty">시나리오 없음</td></tr>'}</tbody></table></div></div>`).join("");
+  $("#main").innerHTML = summary + detail;
+}
+
+$("#gen").textContent = D.generated_at ? "자료 생성: " + time(D.generated_at) : "";
+show("runs");
+</script>
+</body>
+</html>

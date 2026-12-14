@@ -1,0 +1,76 @@
+{
+  "result": "평가 모드 실행이 끝났습니다. 견적 v1이 검증을 통과해서 발행 승인 대기 상태로 멈췄습니다. 발행하지는 않았습니다.\n\n- **실행 ID:** `run-20261214-120902-yjiz`\n- **멈춘 지점:** 4단계 견적 발행 앞(승인 ② 대기). 되돌림은 0회였고, 서브에이전트는 3번 불렀습니다.\n- **요청 해석:** 거래처는 크로스핏 양천(C007, B등급)이고, 품목은 올림픽 바벨 여성용 15kg(BB-W15) 10개입니다. 확신도는 high이고 확인할 질문은 없었습니다.\n- **재고:** 지금 가용 재고는 6개라 4개가 모자랍니다. 입고 예정분이 들어오면 최단 출고일은 12/25입니다.\n- **견적 v1 (분할 출고):**\n  - 1차 6개는 12/16에 출고합니다. 2차 4개는 12/25에 출고합니다.\n  - 정가 합계는 3,000,000원이고, B등급 할인 5%를 적용하면 공급가액이 2,850,000원입니다. 배송비는 50,000원, 부가세는 290,000원입니다.\n  - 합계는 **3,190,000원**입니다.\n  - 여신은 한도 6,000,000원에 대해 이번 견적 반영 후 4,390,000원이라 한도 안입니다.\n- **경고:** `stock_short`(info) 1건뿐이고 승인이 필요한 경고는 없습니다.\n- **납기 답변:** 12/18까지 10개 전량 수령은 어렵습니다. 6개만 12/16 출고라 12/18 수령이 가능할 수 있고, 실제 도착일은 배송 상황에 따라 달라집니다. 견적 비고에도 이 내용이 적혀 있습니다.\n- **재입고:** BB-W15 4개 부족분은 입고 예정분(웨이트웍스, 리드타임 21일)으로 충당됩니다.\n- **확인할 점:** 분할 출고여도 배송비 50,000원은 합계에 한 번만 반영됩니다. 2차 출고분에 배송비가 따로 붙는지는 정책에서 확인하지 못했습니다.\n\n이어서 하려면 `/salesdesk resume run-20261214-120902-yjiz`를 쓰면 됩니다.",
+  "is_error": false,
+  "total_cost_usd": 0.3958336,
+  "duration_ms": 78088,
+  "num_turns": 12,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 33232,
+    "cache_read_input_tokens": 568699,
+    "output_tokens": 3413,
+    "output_tokens_details": {
+      "thinking_tokens": 54
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 33232,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 861,
+        "cache_read_input_tokens": 65888,
+        "cache_creation_input_tokens": 367,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 367
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 40,
+      "outputTokens": 7007,
+      "cacheReadInputTokens": 649574,
+      "cacheCreationInputTokens": 50026,
+      "webSearchRequests": 0,
+      "costUSD": 0.3100204,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 235,
+      "cacheCreationEphemeral5mInputTokens": 16794,
+      "cacheCreationEphemeral1hInputTokens": 33232,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-opus-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1788,
+      "cacheReadInputTokens": 22421,
+      "cacheCreationInputTokens": 9109,
+      "webSearchRequests": 0,
+      "costUSD": 0.0858132,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 337,
+      "cacheCreationEphemeral5mInputTokens": 9109,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": []
+}

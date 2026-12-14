@@ -1,0 +1,76 @@
+{
+  "result": "평가 모드라서 견적 검증이 합격한 지점에서 멈췄습니다. 견적은 발행하지 않았습니다.\n\n- **실행 ID**: `run-20261214-120113-9wl8`\n- **멈춘 지점**: 4단계(견적 발행), `waiting_approval`. 승인 ①은 자동 승인했습니다. 거래처 스트롱랩(C006)을 특정했고, 품목 3개의 확신도가 모두 high이며 질문은 없었습니다.\n- **견적 v1 합계**: 11,527,560원. 파일은 `runs/run-20261214-120113-9wl8/quote-v1.md`입니다.\n  - 정가 합계 12,780,000원, 총 할인율 18%(등급 10% + 물량 5% + 추가 3%)\n  - 공급가액 10,479,600원, 배송비 0원, 부가세 1,047,960원\n  - 품목은 BB-M20 20개, BP-SET100 10세트, KB-24 15개이고, 모두 2026-12-16에 출고할 수 있습니다.\n- **남은 경고(사람 승인 필요)**:\n  - `discount_over_policy`: 총 할인율 18%가 15%를 넘습니다. 요청하신 추가 할인 3%는 담당자 재량 한도 안이지만, 등급·물량 할인과 합치면 관리자 승인이 필요합니다.\n  - `credit_exceeded`: 미수금 11,500,000원에 이번 견적을 더하면 23,027,560원입니다. 여신 한도 20,000,000원을 넘으므로 선입금 조건이나 관리자 승인이 필요합니다.\n- **재입고 필요 품목**: 없습니다.\n- **호출 수**: 서브에이전트 3회, 견적 되돌림 0회입니다.\n\n실제 발행하려면 `/salesdesk resume run-20261214-120113-9wl8`로 이어가세요.",
+  "is_error": false,
+  "total_cost_usd": 0.3839973,
+  "duration_ms": 66921,
+  "num_turns": 12,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 33631,
+    "cache_read_input_tokens": 570201,
+    "output_tokens": 3051,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 33631,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 677,
+        "cache_read_input_tokens": 66070,
+        "cache_creation_input_tokens": 584,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 584
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 38,
+      "outputTokens": 6880,
+      "cacheReadInputTokens": 638693,
+      "cacheCreationInputTokens": 50625,
+      "webSearchRequests": 0,
+      "costUSD": 0.3097543,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 207,
+      "cacheCreationEphemeral5mInputTokens": 16994,
+      "cacheCreationEphemeral1hInputTokens": 33631,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-opus-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1564,
+      "cacheReadInputTokens": 10535,
+      "cacheCreationInputTokens": 8168,
+      "webSearchRequests": 0,
+      "costUSD": 0.07424299999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 319,
+      "cacheCreationEphemeral5mInputTokens": 8168,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": []
+}

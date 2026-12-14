@@ -1,0 +1,86 @@
+{
+  "run_id": "run-20261214-115810-oje0",
+  "kind": "salesdesk",
+  "request": {
+    "text": "여의도 PT 스튜디오 김 원장입니다. 케틀벨 12kg 4개, 8kg 4개, 저항 밴드 세트 2세트 보내주세요. 견적서 먼저 부탁드려요.",
+    "channel": "미상",
+    "received_at": "2026-12-14T02:58:10.738Z"
+  },
+  "config_label": "auto",
+  "phase": "4_issue",
+  "status": "waiting_approval",
+  "created_at": "2026-12-14T02:58:10.738Z",
+  "updated_at": "2026-12-14T02:58:55.207Z",
+  "today": "2026-12-14",
+  "analysis": {
+    "saved_at": "2026-12-14T02:58:21.392Z",
+    "customer_id": "C004",
+    "customer_note": "요청의 '여의도 PT 스튜디오'(김 원장)가 등록 거래처 C004와 상호·담당자 일치, 1건 조회. 등급 C, 결제 조건 선입금, 여신 한도 0.",
+    "lines": [
+      {
+        "requested_text": "케틀벨 12kg 4개",
+        "sku": "KB-12",
+        "qty": 4,
+        "confidence": "high",
+        "reason": "규격(12kg)이 명시되어 KB-12로 확정. 재고 44, 부족 없음, 최단 출고일 2026-12-16, 판매 단위 1 충족."
+      },
+      {
+        "requested_text": "8kg 4개",
+        "sku": "KB-08",
+        "qty": 4,
+        "confidence": "high",
+        "reason": "앞 문맥의 케틀벨과 이어지는 8kg 표현이라 KB-08로 판단. 재고 50, 부족 없음, 최단 출고일 2026-12-16, 판매 단위 1 충족."
+      },
+      {
+        "requested_text": "저항 밴드 세트 2세트",
+        "sku": "BD-SET",
+        "qty": 2,
+        "confidence": "high",
+        "reason": "저항 밴드 세트는 BD-SET(저항 밴드 5종 세트) 한 종류뿐이고 단위(세트)가 일치. 재고 33, 부족 없음, 최단 출고일 2026-12-16, 판매 단위 1 충족."
+      }
+    ],
+    "requested_delivery_date": null,
+    "other_requests": [
+      "견적서를 먼저 요청 (주문 확정 전 견적 단계)"
+    ],
+    "questions": []
+  },
+  "quote_versions": 1,
+  "reply_versions": 0,
+  "issued_quote_no": null,
+  "outbox_id": null,
+  "approvals": [
+    {
+      "ts": "2026-12-14T02:58:27.684Z",
+      "gate": "1_request",
+      "decision": "approved",
+      "target": null,
+      "acknowledged_flags": [],
+      "user_words": "AUTO(평가 모드): 모호한 점 없음"
+    }
+  ],
+  "reviews": [
+    {
+      "ts": "2026-12-14T02:58:52.963Z",
+      "target": "quote:v1",
+      "verdict": "pass",
+      "issues": []
+    }
+  ],
+  "counters": {
+    "subagent_calls": 3,
+    "rewrite_loops": 0
+  },
+  "notes": [
+    {
+      "ts": "2026-12-14T02:58:28.540Z",
+      "phase": "2_quote",
+      "note": "해석 저장 확인: C004, KB-12×4/KB-08×4/BD-SET×2 모두 high, 질문 없음 → 자동 승인"
+    },
+    {
+      "ts": "2026-12-14T02:58:55.207Z",
+      "phase": "4_issue",
+      "note": "평가 모드: 검증 합격, 발행 승인 대기. 남은 경고: 없음"
+    }
+  ]
+}

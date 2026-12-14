@@ -1,0 +1,79 @@
+{
+  "run_id": "run-20261214-121022-zqb8",
+  "kind": "salesdesk",
+  "request": {
+    "text": "마곡 피트니스 이 실장입니다. 스쿼트 랙 2대랑 고무 바닥 매트 40장 견적 주세요. 결제는 평소처럼 월말에 하겠습니다.",
+    "channel": "미상",
+    "received_at": "2026-12-14T03:10:22.689Z"
+  },
+  "config_label": "auto",
+  "phase": "4_issue",
+  "status": "waiting_approval",
+  "created_at": "2026-12-14T03:10:22.690Z",
+  "updated_at": "2026-12-14T03:11:14.035Z",
+  "today": "2026-12-14",
+  "analysis": {
+    "saved_at": "2026-12-14T03:10:33.774Z",
+    "customer_id": "C002",
+    "customer_note": "상호 '마곡 피트니스', 담당자 '이 실장'으로 조회하여 C002 1건 일치 (담당자 이 실장, 결제조건 월말 정산).",
+    "lines": [
+      {
+        "requested_text": "스쿼트 랙 2대",
+        "sku": "RK-SQ",
+        "qty": 2,
+        "confidence": "high",
+        "reason": "카탈로그에 스쿼트 랙은 RK-SQ 한 종류뿐. 재고 7대, 부족 없음, 출고 가능일 2026-12-16, 판매 단위 1 충족."
+      },
+      {
+        "requested_text": "고무 바닥 매트 40장",
+        "sku": "MT-RUB20",
+        "qty": 40,
+        "confidence": "high",
+        "reason": "고무 바닥 매트 후보는 MT-RUB20(20mm, 1m×1m) 하나뿐. 재고 300장, 부족 없음, 출고 가능일 2026-12-16, 판매 단위 10 충족(40장)."
+      }
+    ],
+    "requested_delivery_date": null,
+    "other_requests": [
+      "결제는 평소처럼 월말에 하겠다 (등록 결제조건: 월말 정산). 참고: 여신 한도 8,000,000원, 미수 6,900,000원, 가용 여신 1,100,000원"
+    ],
+    "questions": []
+  },
+  "quote_versions": 1,
+  "reply_versions": 0,
+  "issued_quote_no": null,
+  "outbox_id": null,
+  "approvals": [
+    {
+      "ts": "2026-12-14T03:10:42.053Z",
+      "gate": "1_request",
+      "decision": "approved",
+      "target": null,
+      "acknowledged_flags": [],
+      "user_words": "AUTO(평가 모드): 모호한 점 없음"
+    }
+  ],
+  "reviews": [
+    {
+      "ts": "2026-12-14T03:11:12.008Z",
+      "target": "quote:v1",
+      "verdict": "pass",
+      "issues": []
+    }
+  ],
+  "counters": {
+    "subagent_calls": 3,
+    "rewrite_loops": 0
+  },
+  "notes": [
+    {
+      "ts": "2026-12-14T03:10:43.043Z",
+      "phase": "2_quote",
+      "note": "해석 확인: C002, RK-SQ×2, MT-RUB20×40 모두 high, 질문 없음 → 자동 승인. 여신 경고 예상."
+    },
+    {
+      "ts": "2026-12-14T03:11:14.035Z",
+      "phase": "4_issue",
+      "note": "평가 모드: 검증 합격, 발행 승인 대기. 남은 경고: credit_exceeded(ack)"
+    }
+  ]
+}

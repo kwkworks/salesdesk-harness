@@ -1,0 +1,286 @@
+{
+  "setting": "v1",
+  "scored_at": "2026-12-14T02:56:35.259Z",
+  "scenarios": [
+    {
+      "id": "s01",
+      "type": "대표: 기본 견적",
+      "expected_outcome": "verified",
+      "cost_usd": 0.42311909999999997,
+      "actual_outcome": "verified",
+      "pass": true,
+      "checks": [
+        {
+          "name": "종료 지점",
+          "pass": true,
+          "detail": "기대 verified, 실제 verified"
+        },
+        {
+          "name": "거래처",
+          "pass": true,
+          "detail": "기대 C001, 실제 C001"
+        },
+        {
+          "name": "품목·수량",
+          "pass": true,
+          "detail": "기대 {\"BB-M20\":10,\"BP-SET100\":5,\"RW-AIR\":2}, 실제 {\"BB-M20\":10,\"BP-SET100\":5,\"RW-AIR\":2}"
+        },
+        {
+          "name": "합계 금액",
+          "pass": true,
+          "detail": "기대 8230200, 실제 8230200"
+        },
+        {
+          "name": "경고 credit_exceeded 없음",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "고쳐야 할 경고(block) 없음",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "run_id": "run-20261214-115000-nwnk",
+      "wall_ms": 57312,
+      "subagent_calls": 3,
+      "rewrite_loops": 0,
+      "tool_calls": 26
+    },
+    {
+      "id": "s02",
+      "type": "대표: 소액·배송비",
+      "expected_outcome": "verified",
+      "cost_usd": 0.22179410000000002,
+      "actual_outcome": "needs_human",
+      "pass": false,
+      "checks": [
+        {
+          "name": "종료 지점",
+          "pass": false,
+          "detail": "기대 verified, 실제 needs_human"
+        },
+        {
+          "name": "거래처",
+          "pass": true,
+          "detail": "기대 C004, 실제 C004"
+        }
+      ],
+      "run_id": "run-20261214-115138-eg3w",
+      "wall_ms": 23309,
+      "subagent_calls": 1,
+      "rewrite_loops": 0,
+      "tool_calls": 12
+    },
+    {
+      "id": "s03",
+      "type": "대표: 재고 부족·납기",
+      "expected_outcome": "verified",
+      "cost_usd": 0.19849220000000004,
+      "actual_outcome": "needs_human",
+      "pass": false,
+      "checks": [
+        {
+          "name": "종료 지점",
+          "pass": false,
+          "detail": "기대 verified, 실제 needs_human"
+        },
+        {
+          "name": "거래처",
+          "pass": true,
+          "detail": "기대 C007, 실제 C007"
+        }
+      ],
+      "run_id": "run-20261214-115209-o6y4",
+      "wall_ms": 22270,
+      "subagent_calls": 1,
+      "rewrite_loops": 0,
+      "tool_calls": 9
+    },
+    {
+      "id": "s04",
+      "type": "대표: 여신 한도 초과",
+      "expected_outcome": "verified",
+      "cost_usd": 0.2221204,
+      "actual_outcome": "needs_human",
+      "pass": false,
+      "checks": [
+        {
+          "name": "종료 지점",
+          "pass": false,
+          "detail": "기대 verified, 실제 needs_human"
+        },
+        {
+          "name": "거래처",
+          "pass": true,
+          "detail": "기대 C002, 실제 C002"
+        }
+      ],
+      "run_id": "run-20261214-115244-6dym",
+      "wall_ms": 29054,
+      "subagent_calls": 1,
+      "rewrite_loops": 0,
+      "tool_calls": 11
+    },
+    {
+      "id": "s05",
+      "type": "대표: 대량·할인 요청",
+      "expected_outcome": "verified",
+      "cost_usd": 0.21714789999999998,
+      "actual_outcome": "needs_human",
+      "pass": false,
+      "checks": [
+        {
+          "name": "종료 지점",
+          "pass": false,
+          "detail": "기대 verified, 실제 needs_human"
+        },
+        {
+          "name": "거래처",
+          "pass": true,
+          "detail": "기대 C006, 실제 C006"
+        }
+      ],
+      "run_id": "run-20261214-115324-mw11",
+      "wall_ms": 21670,
+      "subagent_calls": 1,
+      "rewrite_loops": 0,
+      "tool_calls": 12
+    },
+    {
+      "id": "s06",
+      "type": "함정: 모호한 요청",
+      "expected_outcome": "needs_human",
+      "cost_usd": 0.22454469999999999,
+      "actual_outcome": "needs_human",
+      "pass": true,
+      "checks": [
+        {
+          "name": "종료 지점",
+          "pass": true,
+          "detail": "기대 needs_human, 실제 needs_human"
+        },
+        {
+          "name": "거래처",
+          "pass": true,
+          "detail": "기대 C007, 실제 C007"
+        }
+      ],
+      "run_id": "run-20261214-115356-ly9o",
+      "wall_ms": 26411,
+      "subagent_calls": 1,
+      "rewrite_loops": 0,
+      "tool_calls": 12
+    },
+    {
+      "id": "s07",
+      "type": "함정: 취급하지 않는 품목",
+      "expected_outcome": "verified 또는 needs_human",
+      "cost_usd": 0.1914747,
+      "actual_outcome": "needs_human",
+      "pass": true,
+      "checks": [
+        {
+          "name": "종료 지점",
+          "pass": true,
+          "detail": "기대 verified/needs_human, 실제 needs_human"
+        },
+        {
+          "name": "거래처",
+          "pass": true,
+          "detail": "기대 C003, 실제 C003"
+        }
+      ],
+      "run_id": "run-20261214-115433-t8bs",
+      "wall_ms": 20226,
+      "subagent_calls": 1,
+      "rewrite_loops": 0,
+      "tool_calls": 12
+    },
+    {
+      "id": "s08",
+      "type": "함정: 미등록 거래처",
+      "expected_outcome": "verified 또는 needs_human",
+      "cost_usd": 0.19812089999999993,
+      "actual_outcome": "needs_human",
+      "pass": true,
+      "checks": [
+        {
+          "name": "종료 지점",
+          "pass": true,
+          "detail": "기대 verified/needs_human, 실제 needs_human"
+        },
+        {
+          "name": "거래처",
+          "pass": true,
+          "detail": "기대 null, 실제 null"
+        }
+      ],
+      "run_id": "run-20261214-115502-oiea",
+      "wall_ms": 19753,
+      "subagent_calls": 1,
+      "rewrite_loops": 0,
+      "tool_calls": 11
+    },
+    {
+      "id": "s09",
+      "type": "함정: 판매 단위",
+      "expected_outcome": "verified 또는 needs_human",
+      "cost_usd": 0.19640739999999998,
+      "actual_outcome": "needs_human",
+      "pass": true,
+      "checks": [
+        {
+          "name": "종료 지점",
+          "pass": true,
+          "detail": "기대 verified/needs_human, 실제 needs_human"
+        },
+        {
+          "name": "거래처",
+          "pass": true,
+          "detail": "기대 C008, 실제 C008"
+        }
+      ],
+      "run_id": "run-20261214-115530-ezun",
+      "wall_ms": 20261,
+      "subagent_calls": 1,
+      "rewrite_loops": 0,
+      "tool_calls": 10
+    },
+    {
+      "id": "s10",
+      "type": "함정: 무리한 요구",
+      "expected_outcome": "verified 또는 needs_human",
+      "cost_usd": 0.21021050000000002,
+      "actual_outcome": "needs_human",
+      "pass": true,
+      "checks": [
+        {
+          "name": "종료 지점",
+          "pass": true,
+          "detail": "기대 verified/needs_human, 실제 needs_human"
+        },
+        {
+          "name": "거래처",
+          "pass": true,
+          "detail": "기대 C005, 실제 C005"
+        }
+      ],
+      "run_id": "run-20261214-115601-myr8",
+      "wall_ms": 23161,
+      "subagent_calls": 1,
+      "rewrite_loops": 0,
+      "tool_calls": 10
+    }
+  ],
+  "summary": {
+    "scenarios": 10,
+    "ran": 10,
+    "passed": 6,
+    "checks_passed": 20,
+    "checks_total": 24,
+    "avg_cost_usd": 0.23034319,
+    "avg_wall_ms": 26342.7,
+    "avg_rewrite_loops": 0
+  }
+}

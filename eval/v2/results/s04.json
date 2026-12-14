@@ -1,0 +1,76 @@
+{
+  "result": "평가 모드로 진행해 견적 v1이 검증을 통과한 단계에서 멈췄습니다. 견적은 발행하지 않았습니다.\n\n- **실행 ID:** `run-20261214-120010-qnso`\n- **멈춘 지점:** 4단계 견적 발행 전, 승인 ② 대기 (`waiting_approval`)\n- **요청 해석:** 마곡 피트니스(C002, B등급, 이 실장). 스쿼트 랙 RK-SQ 2대와 고무 바닥 매트 MT-RUB20 40장, 확신도는 둘 다 high입니다. 질문이 없어 승인 ①은 자동 승인했습니다.\n- **견적 v1 합계:** 3,615,700원\n  - 공급가액 3,287,000원, 부가세 328,700원, 배송비 0원 (B등급 5% 할인)\n  - 출고 예정일은 두 품목 모두 2026-12-16이고, 유효기간은 2026-12-28까지입니다.\n- **남은 경고 `credit_exceeded` (승인 필요):** 미수금 6,900,000원에 이번 견적을 더하면 10,515,700원으로 여신 한도 8,000,000원을 넘습니다.\n- **결제 조건 불일치:** 거래처는 \"평소처럼 월말 결제\"를 요청했지만, 견적은 선입금 조건으로 작성됐습니다. 발행 승인 때 이 조건으로 갈지, 관리자 승인으로 월말 결제를 유지할지 사람이 정해야 합니다. 회신 메일에도 이 내용이 들어가야 합니다.\n- **되돌림:** 0회\n- **서브에이전트 호출:** 3회\n\n`/salesdesk resume run-20261214-120010-qnso`로 이어갈 수 있습니다.",
+  "is_error": false,
+  "total_cost_usd": 0.35026979999999996,
+  "duration_ms": 57055,
+  "num_turns": 11,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 29522,
+    "cache_read_input_tokens": 553287,
+    "output_tokens": 2816,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29522,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 641,
+        "cache_read_input_tokens": 62160,
+        "cache_creation_input_tokens": 385,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 385
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 6161,
+      "cacheReadInputTokens": 609002,
+      "cacheCreationInputTokens": 44846,
+      "webSearchRequests": 0,
+      "costUSD": 0.2789762,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 220,
+      "cacheCreationEphemeral5mInputTokens": 15324,
+      "cacheCreationEphemeral1hInputTokens": 29522,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-opus-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1207,
+      "cacheReadInputTokens": 22048,
+      "cacheCreationInputTokens": 8544,
+      "webSearchRequests": 0,
+      "costUSD": 0.0712936,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 256,
+      "cacheCreationEphemeral5mInputTokens": 8544,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": []
+}

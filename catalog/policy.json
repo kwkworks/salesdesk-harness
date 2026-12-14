@@ -1,0 +1,18 @@
+{
+  "company": "핏서플라이 (가상의 피트니스 장비·스포츠용품 B2B 유통사)",
+  "currency": "KRW",
+  "prices": "모든 단가는 부가세 별도",
+  "grade_discount_pct": { "A": 10, "B": 5, "C": 0 },
+  "volume_discount": [
+    { "min_list_subtotal": 10000000, "pct": 5 },
+    { "min_list_subtotal": 5000000, "pct": 3 }
+  ],
+  "extra_discount": { "max_pct": 3, "rule": "담당자 재량. 사유를 반드시 적는다." },
+  "max_total_discount_pct_without_manager": 15,
+  "shipping": { "free_from_supply_amount": 3000000, "fee": 50000 },
+  "vat_pct": 10,
+  "quote_valid_days": 14,
+  "ship_prep_days": 2,
+  "credit_rule": "미수금 + 이번 견적 합계가 여신 한도를 넘으면 선입금 조건 또는 관리자 승인이 필요하다. 결제 조건이 선입금인 거래처는 해당 없음.",
+  "new_customer_rule": "등록되지 않은 거래처는 C등급 단가, 선입금 조건, 사업자등록증 확인이 필요하다."
+}

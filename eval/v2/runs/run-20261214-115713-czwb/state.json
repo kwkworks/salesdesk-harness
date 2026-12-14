@@ -1,0 +1,84 @@
+{
+  "run_id": "run-20261214-115713-czwb",
+  "kind": "salesdesk",
+  "request": {
+    "text": "크로스핏 한강 박 대표입니다. 남성용 20kg 바벨 10개, 범퍼 플레이트 100kg 세트 5세트, 에어 로잉머신 2대 견적 부탁드립니다.",
+    "channel": "미상",
+    "received_at": "2026-12-14T02:57:13.085Z"
+  },
+  "config_label": "auto",
+  "phase": "4_issue",
+  "status": "waiting_approval",
+  "created_at": "2026-12-14T02:57:13.085Z",
+  "updated_at": "2026-12-14T02:58:00.159Z",
+  "today": "2026-12-14",
+  "analysis": {
+    "saved_at": "2026-12-14T02:57:23.591Z",
+    "customer_id": "C001",
+    "customer_note": "요청의 '크로스핏 한강'이 등록 거래처 C001 '크로스핏 한강'과 상호 일치, 담당자 박 대표 일치(검색 결과 1건).",
+    "lines": [
+      {
+        "requested_text": "남성용 20kg 바벨 10개",
+        "sku": "BB-M20",
+        "qty": 10,
+        "confidence": "high",
+        "reason": "올림픽 바벨 남성용 20kg이 유일한 일치 규격. 재고 24, 부족 0, 최단 출고일 2026-12-16, 판매 단위 1 충족."
+      },
+      {
+        "requested_text": "범퍼 플레이트 100kg 세트 5세트",
+        "sku": "BP-SET100",
+        "qty": 5,
+        "confidence": "high",
+        "reason": "카탈로그에 '범퍼 플레이트 100kg 세트' 품목이 있고 단위(세트)가 요청과 일치. 재고 12, 부족 0, 최단 출고일 2026-12-16, 판매 단위 1 충족."
+      },
+      {
+        "requested_text": "에어 로잉머신 2대",
+        "sku": "RW-AIR",
+        "qty": 2,
+        "confidence": "high",
+        "reason": "에어 로잉머신 RW-AIR이 유일한 일치 품목. 재고 3, 부족 0, 최단 출고일 2026-12-16, 판매 단위 1 충족."
+      }
+    ],
+    "requested_delivery_date": null,
+    "other_requests": [],
+    "questions": []
+  },
+  "quote_versions": 1,
+  "reply_versions": 0,
+  "issued_quote_no": null,
+  "outbox_id": null,
+  "approvals": [
+    {
+      "ts": "2026-12-14T02:57:30.744Z",
+      "gate": "1_request",
+      "decision": "approved",
+      "target": null,
+      "acknowledged_flags": [],
+      "user_words": "AUTO(평가 모드): 모호한 점 없음"
+    }
+  ],
+  "reviews": [
+    {
+      "ts": "2026-12-14T02:57:59.304Z",
+      "target": "quote:v1",
+      "verdict": "pass",
+      "issues": []
+    }
+  ],
+  "counters": {
+    "subagent_calls": 3,
+    "rewrite_loops": 0
+  },
+  "notes": [
+    {
+      "ts": "2026-12-14T02:57:31.528Z",
+      "phase": "2_quote",
+      "note": "해석 저장 확인: C001, 3품목 모두 high, 질문 없음 → 자동 승인"
+    },
+    {
+      "ts": "2026-12-14T02:58:00.159Z",
+      "phase": "4_issue",
+      "note": "평가 모드: 검증 합격, 발행 승인 대기. 남은 경고: 없음"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "enabledMcpjsonServers": ["salesdesk"],
+  "permissions": {
+    "allow": [
+      "mcp__salesdesk__get_policy",
+      "mcp__salesdesk__find_customer",
+      "mcp__salesdesk__search_products",
+      "mcp__salesdesk__check_stock",
+      "mcp__salesdesk__price_quote",
+      "mcp__salesdesk__start_run",
+      "mcp__salesdesk__get_run_state",
+      "mcp__salesdesk__update_run_state",
+      "mcp__salesdesk__save_request_analysis",
+      "mcp__salesdesk__save_quote_draft",
+      "mcp__salesdesk__get_quote_draft",
+      "mcp__salesdesk__record_review",
+      "mcp__salesdesk__record_approval",
+      "mcp__salesdesk__save_reply_draft",
+      "mcp__salesdesk__get_reply_draft",
+      "mcp__salesdesk__list_issued"
+    ],
+    "ask": [
+      "mcp__salesdesk__issue_quote",
+      "mcp__salesdesk__save_to_outbox",
+      "mcp__salesdesk__cancel_quote"
+    ],
+    "deny": ["Edit(data/**)", "Write(data/**)", "Edit(runs/**)", "Write(runs/**)", "Edit(catalog/**)", "Write(catalog/**)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Agent|Task|AskUserQuestion", "hooks": [{ "type": "command", "command": "node hooks/trace.mjs pre" }] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Agent|Task|AskUserQuestion", "hooks": [{ "type": "command", "command": "node hooks/trace.mjs post" }] }
+    ],
+    "SubagentStop": [{ "hooks": [{ "type": "command", "command": "node hooks/trace.mjs subagent" }] }]
+  }
+}

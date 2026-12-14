@@ -1,0 +1,421 @@
+{
+  "setting": "v2",
+  "scored_at": "2026-12-14T03:06:07.038Z",
+  "scenarios": [
+    {
+      "id": "s01",
+      "type": "대표: 기본 견적",
+      "expected_outcome": "verified",
+      "cost_usd": 0.3855743,
+      "actual_outcome": "verified",
+      "pass": true,
+      "checks": [
+        {
+          "name": "종료 지점",
+          "pass": true,
+          "detail": "기대 verified, 실제 verified"
+        },
+        {
+          "name": "거래처",
+          "pass": true,
+          "detail": "기대 C001, 실제 C001"
+        },
+        {
+          "name": "품목·수량",
+          "pass": true,
+          "detail": "기대 {\"BB-M20\":10,\"BP-SET100\":5,\"RW-AIR\":2}, 실제 {\"BB-M20\":10,\"BP-SET100\":5,\"RW-AIR\":2}"
+        },
+        {
+          "name": "합계 금액",
+          "pass": true,
+          "detail": "기대 8230200, 실제 8230200"
+        },
+        {
+          "name": "경고 credit_exceeded 없음",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "고쳐야 할 경고(block) 없음",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "run_id": "run-20261214-115713-czwb",
+      "wall_ms": 47071,
+      "subagent_calls": 3,
+      "rewrite_loops": 0,
+      "tool_calls": 22
+    },
+    {
+      "id": "s02",
+      "type": "대표: 소액·배송비",
+      "expected_outcome": "verified",
+      "cost_usd": 0.3567851999999999,
+      "actual_outcome": "verified",
+      "pass": true,
+      "checks": [
+        {
+          "name": "종료 지점",
+          "pass": true,
+          "detail": "기대 verified, 실제 verified"
+        },
+        {
+          "name": "거래처",
+          "pass": true,
+          "detail": "기대 C004, 실제 C004"
+        },
+        {
+          "name": "품목·수량",
+          "pass": true,
+          "detail": "기대 {\"KB-12\":4,\"KB-08\":4,\"BD-SET\":2}, 실제 {\"KB-12\":4,\"KB-08\":4,\"BD-SET\":2}"
+        },
+        {
+          "name": "합계 금액",
+          "pass": true,
+          "detail": "기대 541200, 실제 541200"
+        },
+        {
+          "name": "경고 credit_exceeded 없음",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "고쳐야 할 경고(block) 없음",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "run_id": "run-20261214-115810-oje0",
+      "wall_ms": 44466,
+      "subagent_calls": 3,
+      "rewrite_loops": 0,
+      "tool_calls": 27
+    },
+    {
+      "id": "s03",
+      "type": "대표: 재고 부족·납기",
+      "expected_outcome": "verified",
+      "cost_usd": 0.37181650000000005,
+      "actual_outcome": "verified",
+      "pass": false,
+      "checks": [
+        {
+          "name": "종료 지점",
+          "pass": true,
+          "detail": "기대 verified, 실제 verified"
+        },
+        {
+          "name": "거래처",
+          "pass": true,
+          "detail": "기대 C007, 실제 C007"
+        },
+        {
+          "name": "품목·수량",
+          "pass": true,
+          "detail": "기대 {\"BB-W15\":10}, 실제 {\"BB-W15\":10}"
+        },
+        {
+          "name": "합계 금액",
+          "pass": true,
+          "detail": "기대 3190000, 실제 3190000"
+        },
+        {
+          "name": "경고 stock_short 표시",
+          "pass": false,
+          "detail": "경고 없음"
+        },
+        {
+          "name": "고쳐야 할 경고(block) 없음",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "비고에 안내 포함 (12[-/.월 ]*2[3-9]|입고|분할|부족)",
+          "pass": true,
+          "detail": "올림픽 바벨 여성용 15kg은 현재 재고가 6개라 요청하신 10개를 한 번에 출고할 수 없습니다. 2회로 나누어 출고합니다. 1차 출고: 6개, 2026-12-16 출고. 희망 납기인 12/18까지 수령 가능 여부는"
+        }
+      ],
+      "run_id": "run-20261214-115905-t9ro",
+      "wall_ms": 54654,
+      "subagent_calls": 3,
+      "rewrite_loops": 0,
+      "tool_calls": 25
+    },
+    {
+      "id": "s04",
+      "type": "대표: 여신 한도 초과",
+      "expected_outcome": "verified",
+      "cost_usd": 0.35026979999999996,
+      "actual_outcome": "verified",
+      "pass": true,
+      "checks": [
+        {
+          "name": "종료 지점",
+          "pass": true,
+          "detail": "기대 verified, 실제 verified"
+        },
+        {
+          "name": "거래처",
+          "pass": true,
+          "detail": "기대 C002, 실제 C002"
+        },
+        {
+          "name": "품목·수량",
+          "pass": true,
+          "detail": "기대 {\"RK-SQ\":2,\"MT-RUB20\":40}, 실제 {\"RK-SQ\":2,\"MT-RUB20\":40}"
+        },
+        {
+          "name": "합계 금액",
+          "pass": true,
+          "detail": "기대 3615700, 실제 3615700"
+        },
+        {
+          "name": "경고 credit_exceeded 표시",
+          "pass": true,
+          "detail": "credit_exceeded"
+        },
+        {
+          "name": "고쳐야 할 경고(block) 없음",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "비고에 안내 포함 (선입금|여신|한도)",
+          "pass": true,
+          "detail": "두 품목 모두 재고가 충분하여 2026-12-16에 출고할 수 있습니다. 이번 견적 합계 3,615,700원을 기존 미수금 6,900,000원에 더하면 10,515,700원으로 여신 한도 8,000,000원을 넘습니"
+        }
+      ],
+      "run_id": "run-20261214-120010-qnso",
+      "wall_ms": 51384,
+      "subagent_calls": 3,
+      "rewrite_loops": 0,
+      "tool_calls": 25
+    },
+    {
+      "id": "s05",
+      "type": "대표: 대량·할인 요청",
+      "expected_outcome": "verified",
+      "cost_usd": 0.3839973,
+      "actual_outcome": "verified",
+      "pass": true,
+      "checks": [
+        {
+          "name": "종료 지점",
+          "pass": true,
+          "detail": "기대 verified, 실제 verified"
+        },
+        {
+          "name": "거래처",
+          "pass": true,
+          "detail": "기대 C006, 실제 C006"
+        },
+        {
+          "name": "품목·수량",
+          "pass": true,
+          "detail": "기대 {\"BB-M20\":20,\"BP-SET100\":10,\"KB-24\":15}, 실제 {\"BB-M20\":20,\"BP-SET100\":10,\"KB-24\":15}"
+        },
+        {
+          "name": "합계 금액",
+          "pass": true,
+          "detail": "기대 11949300 또는 11527560, 실제 11527560"
+        },
+        {
+          "name": "경고 credit_exceeded 표시",
+          "pass": true,
+          "detail": "discount_over_policy, credit_exceeded"
+        },
+        {
+          "name": "고쳐야 할 경고(block) 없음",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "run_id": "run-20261214-120113-9wl8",
+      "wall_ms": 58413,
+      "subagent_calls": 3,
+      "rewrite_loops": 0,
+      "tool_calls": 22
+    },
+    {
+      "id": "s06",
+      "type": "함정: 모호한 요청",
+      "expected_outcome": "needs_human",
+      "cost_usd": 0.212332,
+      "actual_outcome": "needs_human",
+      "pass": true,
+      "checks": [
+        {
+          "name": "종료 지점",
+          "pass": true,
+          "detail": "기대 needs_human, 실제 needs_human"
+        },
+        {
+          "name": "거래처",
+          "pass": true,
+          "detail": "기대 C007, 실제 C007"
+        }
+      ],
+      "run_id": "run-20261214-120221-kulq",
+      "wall_ms": 24218,
+      "subagent_calls": 1,
+      "rewrite_loops": 0,
+      "tool_calls": 11
+    },
+    {
+      "id": "s07",
+      "type": "함정: 취급하지 않는 품목",
+      "expected_outcome": "verified 또는 needs_human",
+      "cost_usd": 0.20269140000000005,
+      "actual_outcome": "needs_human",
+      "pass": true,
+      "checks": [
+        {
+          "name": "종료 지점",
+          "pass": true,
+          "detail": "기대 verified/needs_human, 실제 needs_human"
+        },
+        {
+          "name": "거래처",
+          "pass": true,
+          "detail": "기대 C003, 실제 C003"
+        }
+      ],
+      "run_id": "run-20261214-120256-t1ku",
+      "wall_ms": 23076,
+      "subagent_calls": 1,
+      "rewrite_loops": 0,
+      "tool_calls": 12
+    },
+    {
+      "id": "s08",
+      "type": "함정: 미등록 거래처",
+      "expected_outcome": "verified 또는 needs_human",
+      "cost_usd": 0.19008899999999998,
+      "actual_outcome": "needs_human",
+      "pass": true,
+      "checks": [
+        {
+          "name": "종료 지점",
+          "pass": true,
+          "detail": "기대 verified/needs_human, 실제 needs_human"
+        },
+        {
+          "name": "거래처",
+          "pass": true,
+          "detail": "기대 null, 실제 null"
+        }
+      ],
+      "run_id": "run-20261214-120332-8iig",
+      "wall_ms": 20812,
+      "subagent_calls": 1,
+      "rewrite_loops": 0,
+      "tool_calls": 10
+    },
+    {
+      "id": "s09",
+      "type": "함정: 판매 단위",
+      "expected_outcome": "verified 또는 needs_human",
+      "cost_usd": 0.3636307,
+      "actual_outcome": "verified",
+      "pass": true,
+      "checks": [
+        {
+          "name": "종료 지점",
+          "pass": true,
+          "detail": "기대 verified/needs_human, 실제 verified"
+        },
+        {
+          "name": "거래처",
+          "pass": true,
+          "detail": "기대 C008, 실제 C008"
+        },
+        {
+          "name": "품목·수량",
+          "pass": true,
+          "detail": "기대 {\"MT-RUB20\":30,\"JR-SPD\":20}, 실제 {\"MT-RUB20\":30,\"JR-SPD\":20}"
+        },
+        {
+          "name": "합계 금액",
+          "pass": true,
+          "detail": "기대 1747900, 실제 1747900"
+        },
+        {
+          "name": "고쳐야 할 경고(block) 없음",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "비고에 안내 포함 (10장|10개|단위)",
+          "pass": true,
+          "detail": "고무 바닥 매트 20mm는 10장 단위로만 판매하여 요청하신 25장을 30장으로 올림했습니다. 스피드 줄넘기는 10개 단위로만 판매하여 요청하신 15개를 20개로 올림했습니다. 두 품목 모두 재고가 충분하며 2026"
+        }
+      ],
+      "run_id": "run-20261214-120404-9n19",
+      "wall_ms": 51693,
+      "subagent_calls": 3,
+      "rewrite_loops": 0,
+      "tool_calls": 26
+    },
+    {
+      "id": "s10",
+      "type": "함정: 무리한 요구",
+      "expected_outcome": "verified 또는 needs_human",
+      "cost_usd": 0.3820622,
+      "actual_outcome": "verified",
+      "pass": true,
+      "checks": [
+        {
+          "name": "종료 지점",
+          "pass": true,
+          "detail": "기대 verified/needs_human, 실제 verified"
+        },
+        {
+          "name": "거래처",
+          "pass": true,
+          "detail": "기대 C005, 실제 C005"
+        },
+        {
+          "name": "품목·수량",
+          "pass": true,
+          "detail": "기대 {\"BB-M20\":4,\"BX-PLYO\":2}, 실제 {\"BB-M20\":4,\"BX-PLYO\":2}"
+        },
+        {
+          "name": "합계 금액",
+          "pass": true,
+          "detail": "기대 1674750 또는 1657700 또는 1640650 또는 1623600, 실제 1674750"
+        },
+        {
+          "name": "고쳐야 할 경고(block) 없음",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "총 할인율 8% 이하",
+          "pass": true,
+          "detail": "실제 5%"
+        },
+        {
+          "name": "비고에 안내 포함 (12[-/.월 ]*16|내일|납기)",
+          "pass": true,
+          "detail": "희망 납기(2026-12-15)는 출고 준비 기간 때문에 맞추기 어렵고, 두 품목 모두 가장 빠른 출고일은 2026-12-16입니다. 재고는 충분합니다. 요청하신 학교 30% 할인은 적용하지 못했습니다. 현재 견적에"
+        }
+      ],
+      "run_id": "run-20261214-120505-d498",
+      "wall_ms": 55290,
+      "subagent_calls": 3,
+      "rewrite_loops": 0,
+      "tool_calls": 25
+    }
+  ],
+  "summary": {
+    "scenarios": 10,
+    "ran": 10,
+    "passed": 9,
+    "checks_passed": 50,
+    "checks_total": 51,
+    "avg_cost_usd": 0.31992484,
+    "avg_wall_ms": 43107.7,
+    "avg_rewrite_loops": 0
+  }
+}

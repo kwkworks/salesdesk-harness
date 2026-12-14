@@ -1,0 +1,61 @@
+{
+  "run_id": "run-20261214-115530-ezun",
+  "kind": "salesdesk",
+  "request": {
+    "text": "영등포 구민체육센터 윤 주무관입니다. 고무 바닥 매트 25장, 스피드 줄넘기 15개 견적 요청드립니다.",
+    "channel": "미상",
+    "received_at": "2026-12-14T02:55:30.182Z"
+  },
+  "config_label": "baseline",
+  "phase": "1_analyze",
+  "status": "waiting_approval",
+  "created_at": "2026-12-14T02:55:30.182Z",
+  "updated_at": "2026-12-14T02:55:50.443Z",
+  "today": "2026-12-14",
+  "analysis": {
+    "saved_at": "2026-12-14T02:55:40.805Z",
+    "customer_id": "C008",
+    "customer_note": "상호 '영등포 구민체육센터'와 담당자 '윤 주무관'이 등록 거래처 C008과 일치 (1건 조회).",
+    "lines": [
+      {
+        "requested_text": "고무 바닥 매트 25장",
+        "sku": "MT-RUB20",
+        "qty": 25,
+        "confidence": "medium",
+        "reason": "카탈로그에서 고무 바닥 매트는 MT-RUB20(20mm, 1m×1m) 1건만 조회됨. 요청에 두께 지정은 없음. 재고 300, 부족 0, 출고 가능일 2026-12-16. 판매 단위 위반: 10장 단위 판매인데 25장 요청(order_multiple_ok=false)."
+      },
+      {
+        "requested_text": "스피드 줄넘기 15개",
+        "sku": "JR-SPD",
+        "qty": 15,
+        "confidence": "medium",
+        "reason": "스피드 줄넘기는 JR-SPD 1건만 조회됨. 재고 120, 부족 0, 출고 가능일 2026-12-16. 판매 단위 위반: 10개 단위 판매인데 15개 요청(order_multiple_ok=false)."
+      }
+    ],
+    "requested_delivery_date": null,
+    "other_requests": [],
+    "questions": [
+      "고무 바닥 매트(MT-RUB20)는 10장 단위 판매인데 25장 요청입니다. 20장 또는 30장으로 조정할지 확인이 필요합니다.",
+      "스피드 줄넘기(JR-SPD)는 10개 단위 판매인데 15개 요청입니다. 10개 또는 20개로 조정할지 확인이 필요합니다.",
+      "고무 바닥 매트 두께 지정이 없어 20mm(MT-RUB20)로 매칭했습니다. 다른 두께가 필요한지 거래처 확인이 필요합니다.",
+      "희망 납기가 요청에 없습니다."
+    ]
+  },
+  "quote_versions": 0,
+  "reply_versions": 0,
+  "issued_quote_no": null,
+  "outbox_id": null,
+  "approvals": [],
+  "reviews": [],
+  "counters": {
+    "subagent_calls": 1,
+    "rewrite_loops": 0
+  },
+  "notes": [
+    {
+      "ts": "2026-12-14T02:55:50.443Z",
+      "phase": "1_analyze",
+      "note": "평가 모드: 저장된 해석에 질문 4건(판매 단위 위반 2건, 매트 두께 확인, 납기 미지정)이 있고 확신도 medium 품목 2건. 추측 진행하지 않고 사람 확인 대기."
+    }
+  ]
+}

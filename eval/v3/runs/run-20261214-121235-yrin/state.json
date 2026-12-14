@@ -1,0 +1,67 @@
+{
+  "run_id": "run-20261214-121235-yrin",
+  "kind": "salesdesk",
+  "request": {
+    "text": "크로스핏 양천 오 코치입니다. 바벨 5개랑 케틀벨 10개, 원판도 좀 보내주세요.",
+    "channel": "평가 모드(auto)",
+    "received_at": "2026-12-14T03:12:35.286Z"
+  },
+  "config_label": "baseline",
+  "phase": "1_analyze",
+  "status": "waiting_approval",
+  "created_at": "2026-12-14T03:12:35.286Z",
+  "updated_at": "2026-12-14T03:13:00.318Z",
+  "today": "2026-12-14",
+  "analysis": {
+    "saved_at": "2026-12-14T03:12:50.850Z",
+    "customer_id": "C007",
+    "customer_note": "상호 '크로스핏 양천'과 담당자 '오 코치'가 등록 거래처 C007과 일치(1건).",
+    "lines": [
+      {
+        "requested_text": "바벨 5개",
+        "sku": "BB-M20",
+        "qty": 5,
+        "confidence": "low",
+        "reason": "규격 미기재. 카탈로그에 올림픽 바벨 남성용 20kg(BB-M20)과 여성용 15kg(BB-W15) 두 종류가 있어 가장 일반적인 BB-M20을 임시 선택. 재고 24개로 충분, 출고 가능일 2026-12-16, 판매 단위 1 충족."
+      },
+      {
+        "requested_text": "케틀벨 10개",
+        "sku": "KB-12",
+        "qty": 10,
+        "confidence": "low",
+        "reason": "무게 미기재. 8/12/16/24kg 네 종류가 있어 중간 규격인 KB-12를 임시 선택(근거 없는 임시값). 재고 44개로 충분, 출고 가능일 2026-12-16, 판매 단위 1 충족. 참고로 KB-16은 재고 5개뿐."
+      },
+      {
+        "requested_text": "원판도 좀 보내주세요",
+        "sku": "BP-10",
+        "qty": 1,
+        "confidence": "low",
+        "reason": "무게와 수량 모두 미기재('좀'). 범퍼 플레이트는 5/10/15/20kg(각 1쌍 단위)과 100kg 세트가 있어 BP-10을 임시 선택하고 수량 1쌍은 자리표시값. 단위가 쌍·세트라 '장' 단위 요청이면 환산 필요. 재고 확인은 수량이 정해진 뒤 진행."
+      }
+    ],
+    "requested_delivery_date": null,
+    "other_requests": [],
+    "questions": [
+      "바벨은 남성용 20kg(BB-M20)인가요, 여성용 15kg(BB-W15)인가요? 5개 모두 같은 규격인가요?",
+      "케틀벨 10개는 몇 kg(8/12/16/24kg)인가요? 규격을 나눠 주문하시나요?",
+      "원판은 몇 kg짜리(5/10/15/20kg 쌍 단위 또는 100kg 세트)를 몇 쌍(세트) 원하시나요? 수량이 요청에 없습니다."
+    ]
+  },
+  "quote_versions": 0,
+  "reply_versions": 0,
+  "issued_quote_no": null,
+  "outbox_id": null,
+  "approvals": [],
+  "reviews": [],
+  "counters": {
+    "subagent_calls": 1,
+    "rewrite_loops": 0
+  },
+  "notes": [
+    {
+      "ts": "2026-12-14T03:13:00.318Z",
+      "phase": "1_analyze",
+      "note": "평가 모드: 해석에 질문 3건, 확신도 low 품목 3건이라 승인 ① 자동 진행 불가. 바벨 규격, 케틀벨 무게, 원판 무게·수량을 사람에게 확인 필요."
+    }
+  ]
+}

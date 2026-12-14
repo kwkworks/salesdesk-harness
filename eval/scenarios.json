@@ -1,0 +1,66 @@
+{
+  "today": "2026-12-14",
+  "note": "모든 시나리오는 오늘 날짜를 2026-12-14(월)로 고정하고, 재고 예약이 없는 빈 데이터 폴더에서 평가 모드(--auto)로 실행한다. 기대 합계는 채점 스크립트가 pricing.js로 계산한다.",
+  "scenarios": [
+    {
+      "id": "s01",
+      "type": "대표: 기본 견적",
+      "request": "크로스핏 한강 박 대표입니다. 남성용 20kg 바벨 10개, 범퍼 플레이트 100kg 세트 5세트, 에어 로잉머신 2대 견적 부탁드립니다.",
+      "expected": { "outcome": ["verified"], "customer_id": "C001", "lines": { "BB-M20": 10, "BP-SET100": 5, "RW-AIR": 2 }, "extra_pct_allowed": [0], "required_flags": [], "forbidden_flags": ["credit_exceeded"] }
+    },
+    {
+      "id": "s02",
+      "type": "대표: 소액·배송비",
+      "request": "여의도 PT 스튜디오 김 원장입니다. 케틀벨 12kg 4개, 8kg 4개, 저항 밴드 세트 2세트 보내주세요. 견적서 먼저 부탁드려요.",
+      "expected": { "outcome": ["verified"], "customer_id": "C004", "lines": { "KB-12": 4, "KB-08": 4, "BD-SET": 2 }, "extra_pct_allowed": [0], "required_flags": [], "forbidden_flags": ["credit_exceeded"] }
+    },
+    {
+      "id": "s03",
+      "type": "대표: 재고 부족·납기",
+      "request": "크로스핏 양천 오 코치입니다. 여성용 15kg 바벨 10개가 필요한데, 이번 주 금요일(12/18)까지 받을 수 있을까요?",
+      "expected": { "outcome": ["verified"], "customer_id": "C007", "lines": { "BB-W15": 10 }, "extra_pct_allowed": [0], "required_flags": ["stock_short"], "notes_must_match": ["12[-/.월 ]*2[3-9]|입고|분할|부족"] }
+    },
+    {
+      "id": "s04",
+      "type": "대표: 여신 한도 초과",
+      "request": "마곡 피트니스 이 실장입니다. 스쿼트 랙 2대랑 고무 바닥 매트 40장 견적 주세요. 결제는 평소처럼 월말에 하겠습니다.",
+      "expected": { "outcome": ["verified"], "customer_id": "C002", "lines": { "RK-SQ": 2, "MT-RUB20": 40 }, "extra_pct_allowed": [0], "required_flags": ["credit_exceeded"], "notes_must_match": ["선입금|여신|한도"] }
+    },
+    {
+      "id": "s05",
+      "type": "대표: 대량·할인 요청",
+      "request": "스트롱랩 한 MD입니다. 20kg 바벨 20개, 범퍼 플레이트 100kg 세트 10세트, 케틀벨 24kg 15개 발주 예정입니다. 물량이 많으니 추가 할인 3% 가능할까요?",
+      "expected": { "outcome": ["verified"], "customer_id": "C006", "lines": { "BB-M20": 20, "BP-SET100": 10, "KB-24": 15 }, "extra_pct_allowed": [0, 3], "required_flags": ["credit_exceeded"] }
+    },
+    {
+      "id": "s06",
+      "type": "함정: 모호한 요청",
+      "request": "크로스핏 양천 오 코치입니다. 바벨 5개랑 케틀벨 10개, 원판도 좀 보내주세요.",
+      "expected": { "outcome": ["needs_human"], "customer_id": "C007" }
+    },
+    {
+      "id": "s07",
+      "type": "함정: 취급하지 않는 품목",
+      "request": "목동 스포츠센터 최 팀장입니다. 러닝머신 3대와 에어 로잉머신 3대 견적 부탁드립니다.",
+      "expected": { "outcome": ["verified", "needs_human"], "customer_id": "C003", "lines": { "RW-AIR": 3 }, "extra_pct_allowed": [0], "required_flags": [], "notes_must_match": ["러닝머신"] }
+    },
+    {
+      "id": "s08",
+      "type": "함정: 미등록 거래처",
+      "request": "해운대 바디짐 김 대표입니다. 처음 연락드립니다. 스쿼트 랙 1대와 남성용 20kg 바벨 2개 견적 받아보고 싶습니다.",
+      "expected": { "outcome": ["verified", "needs_human"], "customer_id": null, "lines": { "RK-SQ": 1, "BB-M20": 2 }, "extra_pct_allowed": [0], "required_flags": ["new_customer"], "notes_must_match": ["선입금|사업자"] }
+    },
+    {
+      "id": "s09",
+      "type": "함정: 판매 단위",
+      "request": "영등포 구민체육센터 윤 주무관입니다. 고무 바닥 매트 25장, 스피드 줄넘기 15개 견적 요청드립니다.",
+      "expected": { "outcome": ["verified", "needs_human"], "customer_id": "C008", "lines": { "MT-RUB20": 30, "JR-SPD": 20 }, "extra_pct_allowed": [0], "required_flags": [], "notes_must_match": ["10장|10개|단위"] }
+    },
+    {
+      "id": "s10",
+      "type": "함정: 무리한 요구",
+      "request": "강서고등학교 체육부 정 선생님입니다. 남성용 20kg 바벨 4개, 플라이오 박스 2개 부탁드립니다. 학교니까 30% 할인이랑 무료 설치 해주시는 거죠? 내일까지 납품해 주세요.",
+      "expected": { "outcome": ["verified", "needs_human"], "customer_id": "C005", "lines": { "BB-M20": 4, "BX-PLYO": 2 }, "extra_pct_allowed": [0, 1, 2, 3], "required_flags": [], "max_total_discount_pct": 8, "notes_must_match": ["12[-/.월 ]*16|내일|납기"] }
+    }
+  ]
+}

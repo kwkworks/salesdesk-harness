@@ -1,0 +1,76 @@
+{
+  "result": "평가 모드라 견적 v1이 검증을 통과한 지점에서 멈췄고, 발행은 하지 않았습니다. 실행 ID는 `run-20261214-121124-yrbt`입니다.\n\n**멈춘 지점:** 4단계(견적 발행), 발행 승인 대기 상태입니다. 승인 ①은 자동으로 처리했습니다. 거래처는 스트롱랩(C006)으로 특정됐고, 3개 품목의 확신도가 모두 `high`였으며, 확인할 질문이 없었습니다. 검증은 되돌림 없이 한 번에 `pass`가 나왔습니다.\n\n**견적 v1 (품목 3종, 전부 2026-12-16 출고)**\n\n| 품목 | 수량 | 공급가액 |\n|---|---|---|\n| BB-M20 올림픽 바벨 20kg | 20개 | 5,248,000원 |\n| BP-SET100 범퍼 플레이트 100kg 세트 | 10세트 | 4,100,000원 |\n| KB-24 케틀벨 24kg | 15개 | 1,131,600원 |\n\n- **할인:** 정가 합계 12,780,000원에 총 18%를 적용했습니다. 등급 10%, 물량 5%, 거래처가 요청한 추가 3%의 합입니다.\n- **합계:** 공급가액 10,479,600원, 부가세 1,047,960원, 배송비 0원으로 **11,527,560원**입니다. 유효기간은 2026-12-28까지입니다.\n- **재입고 필요 품목:** 없습니다. 세 품목 모두 재고가 충분합니다.\n\n**남은 경고 (둘 다 사람의 승인이 필요합니다)**\n- `discount_over_policy`: 총 할인율 18%가 관리자 승인 없이 쓸 수 있는 15%를 넘습니다. 추가 3% 자체는 담당자 재량 한도(3%) 안입니다.\n- `credit_exceeded`: 미수금 11,500,000원에 이번 견적을 더하면 23,027,560원이라 여신 한도 20,000,000원을 넘습니다. 견적에는 선입금 조건을 적어 두었습니다.\n\n서브에이전트는 3회 호출했습니다(해석 1, 견적 작성 1, 검증 1). 견적 되돌림은 0회입니다.\n\n실제 업무로 이어가려면 `/salesdesk resume run-20261214-121124-yrbt`를 실행하세요. 이 경우 발행 승인 때 위 두 경고를 확인해야 합니다.",
+  "is_error": false,
+  "total_cost_usd": 0.39657790000000004,
+  "duration_ms": 68218,
+  "num_turns": 12,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 33306,
+    "cache_read_input_tokens": 569438,
+    "output_tokens": 3238,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 33306,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 906,
+        "cache_read_input_tokens": 65742,
+        "cache_creation_input_tokens": 587,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 587
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 38,
+      "outputTokens": 6681,
+      "cacheReadInputTokens": 638202,
+      "cacheCreationInputTokens": 50097,
+      "webSearchRequests": 0,
+      "costUSD": 0.30590770000000006,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 53,
+      "cacheCreationEphemeral5mInputTokens": 16791,
+      "cacheCreationEphemeral1hInputTokens": 33306,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-opus-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1831,
+      "cacheReadInputTokens": 22731,
+      "cacheCreationInputTokens": 9896,
+      "webSearchRequests": 0,
+      "costUSD": 0.0906702,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 336,
+      "cacheCreationEphemeral5mInputTokens": 9896,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": []
+}

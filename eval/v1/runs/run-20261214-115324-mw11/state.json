@@ -1,0 +1,69 @@
+{
+  "run_id": "run-20261214-115324-mw11",
+  "kind": "salesdesk",
+  "request": {
+    "text": "스트롱랩 한 MD입니다. 20kg 바벨 20개, 범퍼 플레이트 100kg 세트 10세트, 케틀벨 24kg 15개 발주 예정입니다. 물량이 많으니 추가 할인 3% 가능할까요?",
+    "channel": "이메일",
+    "received_at": "2026-12-14T02:53:24.838Z"
+  },
+  "config_label": "auto",
+  "phase": "1_analyze",
+  "status": "waiting_approval",
+  "created_at": "2026-12-14T02:53:24.839Z",
+  "updated_at": "2026-12-14T02:53:46.514Z",
+  "today": "2026-12-14",
+  "analysis": {
+    "saved_at": "2026-12-14T02:53:37.226Z",
+    "customer_id": "C006",
+    "customer_note": "요청의 '스트롱랩 한 MD'가 등록 거래처 스트롱랩(C006, 담당 한 MD)과 1건 일치. 등급 A, 월말 정산, 여신 가능액 8,500,000원.",
+    "lines": [
+      {
+        "requested_text": "20kg 바벨 20개",
+        "sku": "BB-M20",
+        "qty": 20,
+        "confidence": "medium",
+        "reason": "20kg 규격은 올림픽 바벨 남성용 20kg(BB-M20)이 유일. 다만 바벨 종류(남성용 외)는 명시되지 않음. 재고 24개로 충분, 출고 가능일 2026-12-16, 판매 단위 위반 없음."
+      },
+      {
+        "requested_text": "범퍼 플레이트 100kg 세트 10세트",
+        "sku": "BP-SET100",
+        "qty": 10,
+        "confidence": "high",
+        "reason": "카탈로그 품목명(100kg 세트)과 단위(세트)가 일치. 재고 12세트로 충분, 출고 가능일 2026-12-16, 판매 단위 위반 없음."
+      },
+      {
+        "requested_text": "케틀벨 24kg 15개",
+        "sku": "KB-24",
+        "qty": 15,
+        "confidence": "high",
+        "reason": "규격과 단위(개) 일치. 재고 18개로 충분, 출고 가능일 2026-12-16, 판매 단위 위반 없음."
+      }
+    ],
+    "requested_delivery_date": null,
+    "other_requests": [
+      "물량이 많으니 추가 할인 3% 가능할까요? (추가 할인 요청)"
+    ],
+    "questions": [
+      "20kg 바벨은 남성용 20kg(BB-M20)으로 매칭했습니다. 맞는지 확인이 필요합니다.",
+      "추가 할인 3% 요청은 등급 A 기본 할인 외 추가분이므로 승인 가능 여부를 사람이 판단해야 합니다.",
+      "희망 납기가 요청에 없습니다. 모든 품목이 재고 충분하며 가장 빠른 출고일은 2026-12-16입니다."
+    ]
+  },
+  "quote_versions": 0,
+  "reply_versions": 0,
+  "issued_quote_no": null,
+  "outbox_id": null,
+  "approvals": [],
+  "reviews": [],
+  "counters": {
+    "subagent_calls": 1,
+    "rewrite_loops": 0
+  },
+  "notes": [
+    {
+      "ts": "2026-12-14T02:53:46.514Z",
+      "phase": "1_analyze",
+      "note": "평가 모드: 해석에 질문 3건이 남아 승인 ① 자동 진행 불가. 사람에게 물을 것: (1) 20kg 바벨을 BB-M20(남성용)으로 보는 것이 맞는지, (2) 추가 할인 3% 허용 여부(등급 A 기본 할인 외 추가분), (3) 희망 납기(없음, 최단 출고 2026-12-16)."
+    }
+  ]
+}

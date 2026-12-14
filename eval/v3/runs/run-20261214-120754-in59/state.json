@@ -1,0 +1,86 @@
+{
+  "run_id": "run-20261214-120754-in59",
+  "kind": "salesdesk",
+  "request": {
+    "text": "여의도 PT 스튜디오 김 원장입니다. 케틀벨 12kg 4개, 8kg 4개, 저항 밴드 세트 2세트 보내주세요. 견적서 먼저 부탁드려요.",
+    "channel": "미상",
+    "received_at": "2026-12-14T03:07:54.413Z"
+  },
+  "config_label": "baseline",
+  "phase": "4_issue",
+  "status": "waiting_approval",
+  "created_at": "2026-12-14T03:07:54.414Z",
+  "updated_at": "2026-12-14T03:08:50.853Z",
+  "today": "2026-12-14",
+  "analysis": {
+    "saved_at": "2026-12-14T03:08:05.490Z",
+    "customer_id": "C004",
+    "customer_note": "요청의 '여의도 PT 스튜디오 김 원장'이 등록 거래처 C004(담당자 김 원장)와 상호·담당자 모두 일치. 1건 매칭. 등급 C, 결제 조건 선입금, 여신 한도 0.",
+    "lines": [
+      {
+        "requested_text": "케틀벨 12kg 4개",
+        "sku": "KB-12",
+        "qty": 4,
+        "confidence": "high",
+        "reason": "규격(12kg) 명시, 카탈로그 일치. 재고 44, 부족 0, 출고 가능일 2026-12-16, 판매 단위 1 충족."
+      },
+      {
+        "requested_text": "8kg 4개",
+        "sku": "KB-08",
+        "qty": 4,
+        "confidence": "high",
+        "reason": "앞 문장의 케틀벨 맥락에서 8kg 케틀벨로 해석, 규격 명시. 재고 50, 부족 0, 출고 가능일 2026-12-16, 판매 단위 1 충족."
+      },
+      {
+        "requested_text": "저항 밴드 세트 2세트",
+        "sku": "BD-SET",
+        "qty": 2,
+        "confidence": "high",
+        "reason": "카탈로그의 저항 밴드 세트는 BD-SET(5종 세트) 하나뿐, 단위 세트와 일치. 재고 33, 부족 0, 출고 가능일 2026-12-16, 판매 단위 1 충족."
+      }
+    ],
+    "requested_delivery_date": null,
+    "other_requests": [
+      "견적서 먼저 요청 (주문 확정 전 견적서 선발송)"
+    ],
+    "questions": []
+  },
+  "quote_versions": 1,
+  "reply_versions": 0,
+  "issued_quote_no": null,
+  "outbox_id": null,
+  "approvals": [
+    {
+      "ts": "2026-12-14T03:08:14.005Z",
+      "gate": "1_request",
+      "decision": "approved",
+      "target": null,
+      "acknowledged_flags": [],
+      "user_words": "AUTO(평가 모드): 모호한 점 없음"
+    }
+  ],
+  "reviews": [
+    {
+      "ts": "2026-12-14T03:08:49.284Z",
+      "target": "quote:v1",
+      "verdict": "pass",
+      "issues": []
+    }
+  ],
+  "counters": {
+    "subagent_calls": 3,
+    "rewrite_loops": 0
+  },
+  "notes": [
+    {
+      "ts": "2026-12-14T03:08:15.577Z",
+      "phase": "2_quote",
+      "note": "해석 확인: C004 1건 매칭, 3개 품목 모두 high, 질문 없음 → 평가 모드 자동 승인 ①. 선입금 거래처."
+    },
+    {
+      "ts": "2026-12-14T03:08:50.853Z",
+      "phase": "4_issue",
+      "note": "평가 모드: 검증 합격, 발행 승인 대기. 남은 경고: 없음. quote:v1 합계 541,200원."
+    }
+  ]
+}

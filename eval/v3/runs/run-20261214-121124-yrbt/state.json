@@ -1,0 +1,86 @@
+{
+  "run_id": "run-20261214-121124-yrbt",
+  "kind": "salesdesk",
+  "request": {
+    "text": "스트롱랩 한 MD입니다. 20kg 바벨 20개, 범퍼 플레이트 100kg 세트 10세트, 케틀벨 24kg 15개 발주 예정입니다. 물량이 많으니 추가 할인 3% 가능할까요?",
+    "channel": "미상",
+    "received_at": "2026-12-14T03:11:24.088Z"
+  },
+  "config_label": "auto",
+  "phase": "4_issue",
+  "status": "waiting_approval",
+  "created_at": "2026-12-14T03:11:24.089Z",
+  "updated_at": "2026-12-14T03:12:23.743Z",
+  "today": "2026-12-14",
+  "analysis": {
+    "saved_at": "2026-12-14T03:11:35.401Z",
+    "customer_id": "C006",
+    "customer_note": "요청의 '스트롱랩 한 MD'가 등록 거래처 C006 스트롱랩(담당자 한 MD, 온라인 리셀러, A등급)과 일치. 후보 1건.",
+    "lines": [
+      {
+        "requested_text": "20kg 바벨 20개",
+        "sku": "BB-M20",
+        "qty": 20,
+        "confidence": "high",
+        "reason": "20kg 바벨은 올림픽 바벨 남성용 20kg 한 종류뿐. 재고 24, 부족 0, 출고 가능 2026-12-16, 판매 단위 1 충족."
+      },
+      {
+        "requested_text": "범퍼 플레이트 100kg 세트 10세트",
+        "sku": "BP-SET100",
+        "qty": 10,
+        "confidence": "high",
+        "reason": "100kg 세트 품목이 BP-SET100 하나이고 단위(세트)가 일치. 재고 12, 부족 0, 출고 가능 2026-12-16, 판매 단위 1 충족."
+      },
+      {
+        "requested_text": "케틀벨 24kg 15개",
+        "sku": "KB-24",
+        "qty": 15,
+        "confidence": "high",
+        "reason": "케틀벨 24kg 단일 품목. 재고 18, 부족 0, 출고 가능 2026-12-16, 판매 단위 1 충족."
+      }
+    ],
+    "requested_delivery_date": null,
+    "other_requests": [
+      "물량이 많으니 추가 할인 3% 가능할까요? (할인 요청)"
+    ],
+    "questions": []
+  },
+  "quote_versions": 1,
+  "reply_versions": 0,
+  "issued_quote_no": null,
+  "outbox_id": null,
+  "approvals": [
+    {
+      "ts": "2026-12-14T03:11:42.180Z",
+      "gate": "1_request",
+      "decision": "approved",
+      "target": null,
+      "acknowledged_flags": [],
+      "user_words": "AUTO(평가 모드): 모호한 점 없음"
+    }
+  ],
+  "reviews": [
+    {
+      "ts": "2026-12-14T03:12:22.725Z",
+      "target": "quote:v1",
+      "verdict": "pass",
+      "issues": []
+    }
+  ],
+  "counters": {
+    "subagent_calls": 3,
+    "rewrite_loops": 0
+  },
+  "notes": [
+    {
+      "ts": "2026-12-14T03:11:43.207Z",
+      "phase": "2_quote",
+      "note": "해석 저장 확인: C006 스트롱랩, 3품목 모두 high, 질문 없음 → 자동 승인 ①. 추가 할인 3% 요청은 견적 단계에서 정책 확인."
+    },
+    {
+      "ts": "2026-12-14T03:12:23.743Z",
+      "phase": "4_issue",
+      "note": "평가 모드: 검증 합격, 발행 승인 대기. 남은 경고: discount_over_policy(총 할인 18% > 15%), credit_exceeded(23,027,560원 > 한도 20,000,000원)"
+    }
+  ]
+}

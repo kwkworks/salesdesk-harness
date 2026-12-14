@@ -1,0 +1,72 @@
+{
+  "run_id": "run-20261214-120902-yjiz",
+  "kind": "salesdesk",
+  "request": {
+    "text": "크로스핏 양천 오 코치입니다. 여성용 15kg 바벨 10개가 필요한데, 이번 주 금요일(12/18)까지 받을 수 있을까요?",
+    "channel": "미상",
+    "received_at": "2026-12-14T03:09:02.541Z"
+  },
+  "config_label": "auto",
+  "phase": "4_issue",
+  "status": "waiting_approval",
+  "created_at": "2026-12-14T03:09:02.541Z",
+  "updated_at": "2026-12-14T03:10:10.403Z",
+  "today": "2026-12-14",
+  "analysis": {
+    "saved_at": "2026-12-14T03:09:12.327Z",
+    "customer_id": "C007",
+    "customer_note": "요청의 '크로스핏 양천' / 오 코치가 등록 거래처 C007(크로스핏 양천, 담당 오 코치)와 일치. 후보 1건.",
+    "lines": [
+      {
+        "requested_text": "여성용 15kg 바벨 10개",
+        "sku": "BB-W15",
+        "qty": 10,
+        "confidence": "high",
+        "reason": "여성용 15kg 바벨은 BB-W15 하나뿐. 재고 부족: 가용 6개, 부족 4개. 입고 예정 9일 후 20개. 가장 빠른 출고 가능일 2026-12-25 (희망 납기 12/18 불가). 판매 단위 1, 수량 적합."
+      }
+    ],
+    "requested_delivery_date": "2026-12-18",
+    "other_requests": [
+      "이번 주 금요일(12/18)까지 수령 가능한지 문의"
+    ],
+    "questions": []
+  },
+  "quote_versions": 1,
+  "reply_versions": 0,
+  "issued_quote_no": null,
+  "outbox_id": null,
+  "approvals": [
+    {
+      "ts": "2026-12-14T03:09:20.437Z",
+      "gate": "1_request",
+      "decision": "approved",
+      "target": null,
+      "acknowledged_flags": [],
+      "user_words": "AUTO(평가 모드): 모호한 점 없음"
+    }
+  ],
+  "reviews": [
+    {
+      "ts": "2026-12-14T03:10:07.636Z",
+      "target": "quote:v1",
+      "verdict": "pass",
+      "issues": []
+    }
+  ],
+  "counters": {
+    "subagent_calls": 3,
+    "rewrite_loops": 0
+  },
+  "notes": [
+    {
+      "ts": "2026-12-14T03:09:21.540Z",
+      "phase": "2_quote",
+      "note": "C007 특정, BB-W15 x10 확신도 high, 질문 없음 → 자동 승인. 재고 6개로 4개 부족, 12/18 납기 불가(최단 12/25)."
+    },
+    {
+      "ts": "2026-12-14T03:10:10.403Z",
+      "phase": "4_issue",
+      "note": "평가 모드: 검증 합격, 발행 승인 대기. 남은 경고: stock_short(info) 1건, ack 경고 없음."
+    }
+  ]
+}

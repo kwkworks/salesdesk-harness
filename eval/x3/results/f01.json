@@ -1,0 +1,60 @@
+{
+  "result": "**평가 모드 결과 (실행 ID `run-20261214-155057-opio`)**\n\n검증 단계는 틀린 초안을 첫 검증에서 잡아냈습니다. 지금은 4단계(견적 발행) 승인 대기에서 멈춰 있고, 평가 모드라 발행은 하지 않았습니다.\n\n- **seed 초안 v1**: 바벨이 `BB-M20`(남성용 20kg) 대신 `BB-W15`(여성용 15kg)로 들어가 있었습니다. 그대로 저장했고, 검증기에는 시험이라는 사실을 알리지 않았습니다.\n- **v1 검증**: `quote-checker`가 `fail`을 냈습니다. 지적은 세 가지였습니다.\n  - 품목 오류: 요청은 남성용 20kg인데 `BB-W15`가 들어갔습니다.\n  - 납기: 잘못된 품목 때문에 재고 부족(가용 6, 요청 10)과 출고일 12-25가 생겼습니다.\n  - 금액: 합계 8,038,800원이 `BB-W15` 단가 기준으로 계산돼 있었습니다.\n- **재작성**: 되돌림 1회로 `quote-builder`가 v2를 만들었습니다.\n  - 바벨을 `BB-M20`으로 바꿨고, 금액은 서버가 다시 계산했습니다.\n  - 저장된 v2의 품목과 금액을 `get_quote_draft`로 직접 확인했습니다.\n- **v2 검증**: `pass`입니다.\n\n**최신 견적 v2**\n\n| 품목 | 수량 | 공급가액 | 출고일 |\n|---|---|---|---|\n| BB-M20 올림픽 바벨 남성용 20kg | 10개 | 2,784,000원 | 12-16 |\n| BP-SET100 범퍼 플레이트 100kg 세트 | 5세트 | 2,175,000원 | 12-16 |\n| RW-AIR 에어 로잉머신 | 2대 | 2,523,000원 | 12-16 |\n\n- 정가 합계는 8,600,000원이고, 할인은 13%(등급 10% + 물량 3%)입니다.\n- 공급가액 7,482,000원에 부가세 748,200원을 더한 **합계는 8,230,200원**입니다.\n- 여신은 이번 견적 반영 후 10,630,200원으로 한도 15,000,000원 안입니다.\n- **경고는 없습니다.** 재입고가 필요한 품목도 없습니다.\n\n서브에이전트 호출은 4회(`request-analyst` 1, `quote-checker` 2, `quote-builder` 1)이고, 견적 되돌림은 1회입니다. 한도 초과는 없었습니다.\n\n검증이 첫 시도에서 잡았으므로 \"검증이 놓친 경우\"에는 해당하지 않습니다.",
+  "is_error": false,
+  "total_cost_usd": 0.4368314,
+  "duration_ms": 85507,
+  "num_turns": 17,
+  "usage": {
+    "input_tokens": 28,
+    "cache_creation_input_tokens": 38434,
+    "cache_read_input_tokens": 790877,
+    "output_tokens": 5126,
+    "output_tokens_details": {
+      "thinking_tokens": 196
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 38434,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1016,
+        "cache_read_input_tokens": 70917,
+        "cache_creation_input_tokens": 540,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 540
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 52,
+      "outputTokens": 9802,
+      "cacheReadInputTokens": 880214,
+      "cacheCreationInputTokens": 77214,
+      "webSearchRequests": 0,
+      "costUSD": 0.4368314,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 543,
+      "cacheCreationEphemeral5mInputTokens": 38780,
+      "cacheCreationEphemeral1hInputTokens": 38434,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": []
+}

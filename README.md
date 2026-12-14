@@ -7,7 +7,7 @@ AIFFEL 메인 퀘스트 5 "내 도메인에서 사용할 에이전틱 워크플�
 - 기획: [docs/PRD.md](docs/PRD.md)
 - 실행 기록 화면(배포): https://kwkworks.github.io/salesdesk-harness/viewer/
 - 실제 실행 기록과 화면 캡처: [docs/04_run_record.md](docs/04_run_record.md)
-- 평가 결과: [eval/results.md](eval/results.md) — 10건, 세팅 3개 비교(6/10 → 9/10 → 10/10)
+- 평가 결과: [eval/results.md](eval/results.md) — 시나리오 10건의 세팅 3개 비교(6/10 → 9/10 → 10/10), 동작 시험 5건(검증 불합격 → 되돌림, 한도 초과 중단 → 이어하기)
 
 ## 구성
 
@@ -25,12 +25,12 @@ CLAUDE.md                        하네스 규칙 (역할 제한, 승인 지점,
 mcp/salesdesk-server/            자체 MCP 서버 (도구 19개)
   index.js                       도구 정의, 조건 검사, 호출 기록
   pricing.js                     가격·재고·납기 계산 (서버와 채점기가 함께 씀)
-  test.js                        동작 확인 47항목
+  test.js                        동작 확인 50항목
 catalog/                         기준 정보: 거래처 8, 품목 22, 가격 정책 (읽기 전용)
 hooks/trace.mjs                  서브에이전트·승인 질문 기록, 서브에이전트별 토큰
 docs/                            PRD, 팀 구성표, 단계 매트릭스, 도구 명세, 모델 근거, 화면 캡처
 eval/                            평가 세트 10건, 세팅별 실행 기록, 결과표
-scripts/                         평가 실행·채점, 뷰어 빌드
+scripts/                         평가 실행·채점, 동작 시험, 세션 비용 집계, 뷰어 빌드
 viewer/                          실행 기록 화면 (정적 페이지)
 runs/, data/                     실행 상태, 발행 견적·발송함 (MCP 도구만 씀)
 ```
@@ -50,7 +50,7 @@ runs/, data/                     실행 상태, 발행 견적·발송함 (MCP �
 git clone https://github.com/kwkworks/salesdesk-harness.git
 cd salesdesk-harness
 npm install --prefix mcp/salesdesk-server
-node mcp/salesdesk-server/test.js        # 47 passed 확인
+node mcp/salesdesk-server/test.js        # 50 passed 확인
 claude                                    # 이 폴더에서 Claude Code 시작, MCP 서버 salesdesk 허용
 ```
 
@@ -74,7 +74,14 @@ node scripts/serve-viewer.mjs             # http://localhost:4173
 ```bash
 node scripts/eval-run.mjs v1              # 10건을 평가 모드로 실행 (발행하지 않음)
 node scripts/eval-score.mjs v1            # 기대값과 비교해 채점
+node scripts/eval-extra.mjs x1            # 동작 시험 5건: 틀린 견적 심기, 한도 초과 중단 후 이어하기
 ```
+
+## 배포 범위
+
+URL로 배포한 것은 실행 기록 화면입니다. 실행 목록, 실행별 단계·토큰·비용·승인·도구 호출 기록, 발행 견적과 발송함, 평가 결과를 누구나 볼 수 있습니다.
+
+에이전트 자체는 Claude Code 하네스라서 URL에서 돌지 않습니다. 저장소를 받아 Claude Code에서 `/salesdesk`로 실행하고, 승인도 그 화면에서 합니다. 실행 기록 화면은 실시간이 아니라 실행이 끝난 뒤 `node scripts/build-viewer.mjs`로 만든 자료를 보여줍니다.
 
 ## 안전장치
 

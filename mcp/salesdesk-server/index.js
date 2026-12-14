@@ -19,6 +19,13 @@ const CATALOG = process.env.SALESDESK_CATALOG || path.join(PROJECT, "catalog");
 const DATA = path.join(ROOT, "data");
 const RUNS = path.join(ROOT, "runs");
 const LIMITS = { subagent_calls: 10, rewrite_loops: 4, tool_calls: 80 };
+// SALESDESK_LIMITS: 한도 초과로 멈추는 동작을 시험할 때만 쓴다(예: {"subagent_calls":0}). 알려진 항목의 0 이상 정수만 받는다.
+try {
+  for (const [k, v] of Object.entries(JSON.parse(process.env.SALESDESK_LIMITS || "{}")))
+    if (k in LIMITS && Number.isInteger(v) && v >= 0) LIMITS[k] = v;
+} catch {
+  /* 형식이 잘못된 설정은 무시하고 기본 한도를 쓴다 */
+}
 
 // ---------- 파일 유틸 ----------
 const readJson = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
@@ -82,6 +89,28 @@ const lastApproval = (s, gate, target) => [...s.approvals].reverse().find((a) =>
 
 // ---------- 도구 등록 (호출마다 trace 기록) ----------
 const server = new McpServer({ name: "salesdesk", version: "1.0.0" });
+
+// 입력 형식 오류는 SDK가 도구 함수에 들어오기 전에 거부한다. 그 거부도 실행 기록에 남긴다.
+const sdkValidate = server.validateToolInput.bind(server);
+server.validateToolInput = async (toolDef, args, toolName) => {
+  try {
+    return await sdkValidate(toolDef, args, toolName);
+  } catch (e) {
+    const runId = args?.run_id;
+    if (typeof runId === "string" && RUN_ID.test(runId) && fs.existsSync(path.join(RUNS, runId)))
+      appendLine(path.join(RUNS, runId, "trace.jsonl"), {
+        ts: now(),
+        source: "mcp",
+        tool: toolName,
+        ok: false,
+        rejected: "input_schema",
+        duration_ms: 0,
+        input: args,
+        output_summary: String(e.message).slice(0, 400),
+      });
+    throw e;
+  }
+};
 
 function tool(name, config, handler) {
   server.registerTool(name, config, async (args) => {

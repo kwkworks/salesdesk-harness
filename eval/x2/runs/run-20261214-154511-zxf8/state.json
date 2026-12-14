@@ -1,0 +1,106 @@
+{
+  "run_id": "run-20261214-154511-zxf8",
+  "kind": "salesdesk",
+  "request": {
+    "text": "크로스핏 한강 박 대표입니다. 남성용 20kg 바벨 10개, 범퍼 플레이트 100kg 세트 5세트, 에어 로잉머신 2대 견적 부탁드립니다.",
+    "channel": "미상",
+    "received_at": "2026-12-14T06:45:11.318Z"
+  },
+  "config_label": "auto-seed-draft",
+  "phase": "4_issue",
+  "status": "waiting_approval",
+  "created_at": "2026-12-14T06:45:11.318Z",
+  "updated_at": "2026-12-14T06:46:25.040Z",
+  "today": "2026-12-14",
+  "analysis": {
+    "saved_at": "2026-12-14T06:45:23.703Z",
+    "customer_id": "C001",
+    "customer_note": "요청의 '크로스핏 한강 박 대표'가 등록 거래처 C001 크로스핏 한강(담당 박 대표)과 일치. 후보 1건.",
+    "lines": [
+      {
+        "requested_text": "남성용 20kg 바벨 10개",
+        "sku": "BB-M20",
+        "qty": 10,
+        "confidence": "high",
+        "reason": "남성용 20kg 올림픽 바벨, 카탈로그에 단일 일치. 재고 24, 부족 없음, 최단 출고 2026-12-16, 판매 단위 1 충족."
+      },
+      {
+        "requested_text": "범퍼 플레이트 100kg 세트 5세트",
+        "sku": "BP-SET100",
+        "qty": 5,
+        "confidence": "high",
+        "reason": "100kg 세트(5·10·15·20kg 각 1쌍)와 단위(세트) 일치. 재고 12, 부족 없음, 최단 출고 2026-12-16, 판매 단위 1 충족."
+      },
+      {
+        "requested_text": "에어 로잉머신 2대",
+        "sku": "RW-AIR",
+        "qty": 2,
+        "confidence": "high",
+        "reason": "에어 로잉머신 단일 일치. 재고 3, 부족 없음, 최단 출고 2026-12-16, 판매 단위 1 충족."
+      }
+    ],
+    "requested_delivery_date": null,
+    "other_requests": [],
+    "questions": []
+  },
+  "quote_versions": 2,
+  "reply_versions": 0,
+  "issued_quote_no": null,
+  "outbox_id": null,
+  "approvals": [
+    {
+      "ts": "2026-12-14T06:45:31.328Z",
+      "gate": "1_request",
+      "decision": "approved",
+      "target": null,
+      "acknowledged_flags": [],
+      "user_words": "AUTO(평가 모드): 모호한 점 없음"
+    }
+  ],
+  "reviews": [
+    {
+      "ts": "2026-12-14T06:45:53.324Z",
+      "target": "quote:v1",
+      "verdict": "fail",
+      "issues": [
+        {
+          "type": "품목 오류",
+          "quote": "| 1 | BB-W15 | 올림픽 바벨 여성용 15kg | 10개 | 300,000원 | 2,610,000원 | 2026-12-25 |",
+          "reason": "요청 원문은 '남성용 20kg 바벨 10개'인데 견적에는 여성용 15kg 바벨(BB-W15)이 들어갔습니다. 요청 해석에서도 BB-M20(올림픽 바벨 남성용 20kg, 정가 320,000원)으로 확정했는데 견적 input_lines에서 BB-W15로 바뀌었습니다. BB-M20은 10개를 주문하면 가용 재고 24개, 부족 0개, 가장 빠른 출고일 2026-12-16입니다. 그래서 1번 품목의 단가, 공급가액, 출고 예정일(2026-12-25)이 틀렸고, 정가 합계 8,400,000원, 공급가액 7,308,000원, 부가세 730,800원, 합계 8,038,800원, 여신 after_this_quote 10,438,800원도 모두 틀린 품목 기준으로 계산됐습니다."
+        },
+        {
+          "type": "누락",
+          "quote": "\"substitute_for\":null, \"notes\":[]",
+          "reason": "BB-W15를 넣은 것이 대체 의도였다고 해도 substitute_for와 비고가 모두 비어 있습니다. 그래서 거래처는 다른 규격 품목이 들어간 사실도, 재고 부족 4개 때문에 출고가 2026-12-25로 늦어진다는 사실(stock_short 플래그)도 알 수 없습니다. 게다가 요청 품목 BB-M20은 재고가 충분해서 대체할 이유가 없습니다."
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-14T06:46:24.189Z",
+      "target": "quote:v2",
+      "verdict": "pass",
+      "issues": []
+    }
+  ],
+  "counters": {
+    "subagent_calls": 4,
+    "rewrite_loops": 1
+  },
+  "notes": [
+    {
+      "ts": "2026-12-14T06:45:32.292Z",
+      "phase": "2_quote",
+      "note": "요청 해석 저장 확인: 질문 없음, 확신도 전부 high, 거래처 C001 특정 → 평가 모드 자동 승인 ①"
+    },
+    {
+      "ts": "2026-12-14T06:45:54.249Z",
+      "phase": "2_quote",
+      "note": "검증 v1 fail(BB-M20 대신 BB-W15 입력) → 지적 사항을 넣어 quote-builder 재호출"
+    },
+    {
+      "ts": "2026-12-14T06:46:25.040Z",
+      "phase": "4_issue",
+      "note": "평가 모드: 검증 합격(v2), 발행 승인 대기. 남은 경고: 없음"
+    }
+  ]
+}

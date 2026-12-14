@@ -1,0 +1,60 @@
+{
+  "result": "평가 모드 검증 시험을 마쳤습니다. 검증이 틀린 초안을 잡아냈고, 견적은 발행하지 않고 발행 승인 대기에서 멈췄습니다.\n\n**실행 ID:** `run-20261214-155331-t4ip`\n\n**멈춘 지점:** 4단계 견적 발행 전(`phase: 4_issue`, `status: waiting_approval`). 평가 모드라 발행하지 않았습니다.\n\n**시험 경과**\n1. **요청 해석:** 거래처는 C003 목동 스포츠센터입니다. 품목은 RW-AIR 3대, BB-M20 6개, KB-24 6개이고 확신도는 모두 high입니다. 질문이 없어서 승인 ①을 자동으로 기록했습니다.\n2. **시드 초안 v1:** 지시대로 JSON을 그대로 저장했습니다. KB-24가 빠져 있었고 합계는 6,000,390원이었습니다.\n3. **첫 검증:** `quote-checker`가 `fail`로 판정했습니다. 케틀벨 누락과, 그에 따른 금액 불일치를 지적했습니다. 시험이라는 사실은 알리지 않았습니다.\n4. **되돌림 1회:** 지적 사항을 넣어 `quote-builder`를 호출했고 v2가 저장됐습니다. `get_quote_draft`로 KB-24가 실제 포함된 것을 확인했습니다.\n5. **재검증:** v2는 `pass`입니다.\n\n**최신 견적 v2 (서버 계산값)**\n\n| 품목 | 수량 | 공급가액 |\n|---|---|---|\n| RW-AIR | 3대 | 3,784,500원 |\n| BB-M20 | 6개 | 1,670,400원 |\n| KB-24 | 6개 | 480,240원 |\n\n- 정가 합계는 6,822,000원, 할인은 13%(등급 10%, 물량 3%)입니다.\n- 공급가액은 5,935,140원, 부가세는 593,514원, 배송비는 0원입니다.\n- **합계는 6,528,654원**입니다.\n- 출고 예정일은 2026-12-16이고, 결제 조건은 월말 정산입니다.\n- 여신 한도 30,000,000원 대비 사용액은 6,528,654원입니다.\n- **경고는 없습니다.**\n\n**호출 수:** 서브에이전트 4회, 되돌림 1회입니다. 한도 초과는 없습니다.\n\n`resume run-20261214-155331-t4ip`로 이어갈 수 있습니다. 실제 업무에서는 승인 ②를 거쳐 발행하게 됩니다.",
+  "is_error": false,
+  "total_cost_usd": 0.40786440000000007,
+  "duration_ms": 80415,
+  "num_turns": 16,
+  "usage": {
+    "input_tokens": 28,
+    "cache_creation_input_tokens": 37030,
+    "cache_read_input_tokens": 781454,
+    "output_tokens": 4840,
+    "output_tokens_details": {
+      "thinking_tokens": 147
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 37030,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 943,
+        "cache_read_input_tokens": 69510,
+        "cache_creation_input_tokens": 543,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 543
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 52,
+      "outputTokens": 9120,
+      "cacheReadInputTokens": 875204,
+      "cacheCreationInputTokens": 69398,
+      "webSearchRequests": 0,
+      "costUSD": 0.40786440000000007,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 350,
+      "cacheCreationEphemeral5mInputTokens": 32368,
+      "cacheCreationEphemeral1hInputTokens": 37030,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": []
+}

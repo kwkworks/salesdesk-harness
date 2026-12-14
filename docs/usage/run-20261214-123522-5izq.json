@@ -1,0 +1,64 @@
+{
+  "run_id": "run-20261214-123522-5izq",
+  "method": "Claude Code 대화 기록의 응답별 usage를 모델별로 합산해 정가로 환산한 추정값. 요금제 사용량에서 차감되므로 실제 청구액이 아니다.",
+  "session_first_ts": "2026-12-14T03:35:15.491Z",
+  "session_last_ts": "2026-12-14T03:42:39.663Z",
+  "subagent_transcripts": 5,
+  "parts": [
+    {
+      "role": "오케스트레이터(메인 세션)",
+      "model": "claude-fable-5-2",
+      "requests": 30,
+      "input": 70,
+      "output": 11539,
+      "cache_read": 2909652,
+      "cache_write_5m": 0,
+      "cache_write_1h": 73178,
+      "tokens": 2994439,
+      "cost_usd": 2.2148984
+    },
+    {
+      "role": "서브에이전트",
+      "model": "claude-sonnet-5-5",
+      "requests": 10,
+      "input": 20,
+      "output": 5196,
+      "cache_read": 72154,
+      "cache_write_5m": 41697,
+      "cache_write_1h": 0,
+      "tokens": 119067,
+      "cost_usd": 0.1634579
+    },
+    {
+      "role": "서브에이전트",
+      "model": "claude-opus-5-5",
+      "requests": 5,
+      "input": 10,
+      "output": 3042,
+      "cache_read": 32204,
+      "cache_write_5m": 23986,
+      "cache_write_1h": 0,
+      "tokens": 59242,
+      "cost_usd": 0.1872508
+    }
+  ],
+  "total_tokens": 3172748,
+  "total_cost_usd": 2.5656071000000003,
+  "rates_per_mtok": {
+    "claude-fable-5-2": {
+      "input": 8,
+      "output": 40,
+      "cache_read": 0.2
+    },
+    "claude-opus-5-5": {
+      "input": 4,
+      "output": 20,
+      "cache_read": 0.2
+    },
+    "claude-sonnet-5-5": {
+      "input": 2,
+      "output": 10,
+      "cache_read": 0.1
+    }
+  }
+}

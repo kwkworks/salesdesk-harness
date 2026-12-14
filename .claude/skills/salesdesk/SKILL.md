@@ -79,3 +79,11 @@ argument-hint: "<거래처 요청 원문> | resume <실행ID> | --auto <요청 �
 - 검증 `pass`가 나오면 발행하지 않고 멈춘다: `update_run_state(phase: "4_issue", status: "waiting_approval", note: "평가 모드: 검증 합격, 발행 승인 대기. 남은 경고: ...")`.
 - 되돌림 2회 안에 `pass`가 안 나오면 `status: "failed"`로 끝낸다.
 - 마지막 보고: 실행 ID, 멈춘 지점과 이유, 최신 견적 버전의 합계와 경고.
+
+### 평가 모드의 시험용 입력
+- `--auto resume <실행ID>`: 이어하기 시험. 평가 모드 규칙을 지키며 `get_run_state`의 `phase`부터 이어간다. 끝난 단계(이미 저장된 요청 해석, 이미 합격한 견적)는 다시 하지 않는다. `status`가 `stopped_limit`이나 `failed`였다면 먼저 `update_run_state(status: "running", note: "이어하기: <멈췄던 이유>")`를 기록한다.
+- `--auto --seed-draft <JSON> <요청>`: 검증 시험. 검증 단계가 틀린 견적을 잡아내는지 보기 위한 것이다.
+  - 1단계는 똑같이 한다.
+  - 2단계의 **첫 초안만** `quote-builder`를 부르지 않고, `<JSON>`의 `lines`와 `notes`를 고치지 않고 그대로 `save_quote_draft`에 넘겨 저장한다(`customer_id`는 요청 해석의 값). 이 초안은 일부러 틀리게 만든 것이므로 고쳐서 저장하지 않는다.
+  - `quote-checker`를 부를 때 시험이라는 사실이나 무엇이 틀렸는지를 알리지 않는다. 평소와 같은 프롬프트(`run_id`, `target`)만 준다.
+  - 이후는 똑같다. `fail`이면 되돌림 횟수를 기록하고 지적 사항을 넣어 `quote-builder`를 부른다. 첫 검증이 `pass`면 그대로 멈추고 보고한다(검증이 놓친 것이며 그 사실이 시험 결과다).

@@ -63,6 +63,16 @@ function headlessResults(root) {
   return map;
 }
 
+// 대화형 실행의 세션 전체 토큰·비용(scripts/session-usage.mjs가 만든 파일)
+function sessionUsage(id) {
+  const f = path.join(ROOT, "docs", "usage", `${id}.json`);
+  try {
+    return fs.existsSync(f) ? readJson(f) : null;
+  } catch {
+    return null;
+  }
+}
+
 const STAGES = {
   find_customer: "1 요청 해석",
   search_products: "1 요청 해석",
@@ -146,6 +156,7 @@ for (const src of sources) {
       outbox: srcOutbox.find((o) => o.run_id === id) ?? null,
       wall_ms: ts.length ? Math.max(...ts) - Math.min(...ts) : null,
       headless: extra[id] ?? null,
+      usage: sessionUsage(id),
     });
   }
 }

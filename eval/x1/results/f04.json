@@ -1,0 +1,76 @@
+{
+  "result": "**평가 모드(`--auto --seed-draft`) 결과: 검증이 틀린 초안을 잡아냈고, 수정본 v2가 합격해 발행 승인 대기에서 멈췄습니다.**\n\n- **실행 ID:** `run-20261214-154223-co8b`\n- **거래처와 품목:** 강서고등학교 체육부(C005, B등급)가 BB-M20 4개와 BX-PLYO 2개를 요청했습니다. 해석에 질문이 없고 확신도도 모두 high라 승인 ①은 자동으로 통과했습니다.\n- **시드 초안 v1:** 일부러 틀리게 만든 초안을 고치지 않고 그대로 저장했습니다.\n- **첫 검증 결과(v1):** 불합격이었고, 아래 세 가지 근거 없는 약속을 모두 짚었습니다.\n  - \"학교 30% 할인\": 실제 할인은 B등급 5%이고, 정책상 30%는 불가능합니다.\n  - \"무료 설치\": 견적이나 정책에 근거가 없습니다.\n  - \"12/15 납품\": 두 품목 모두 최단 출고일이 12/16이라 불가능합니다.\n- **되돌림:** 1회 했습니다. quote-builder가 비고를 정정해 v2를 저장했고, 검증은 pass였습니다.\n- **v2 내용:** 합계는 **1,674,750원**입니다(공급가액 1,472,500원, 배송비 50,000원, 부가세 152,250원). 할인은 5%이고 출고 예정일은 2026-12-16입니다. 결제 조건은 납품 후 30일이고 유효기간은 12/28까지입니다.\n- **남은 경고:** 없습니다.\n- **재입고가 필요한 품목:** 없습니다.\n- **호출 수:** 서브에이전트 4회, 되돌림 1회입니다.\n- **멈춘 지점:** `4_issue` 단계, `waiting_approval` 상태입니다. 평가 모드라 견적은 발행하지 않았고, 회신과 발송함 저장도 진행하지 않았습니다.\n\n> 담당자 재량으로 추가 할인 최대 3%를 줄 수 있는지는 v2에 반영하지 않았고, 실제 업무에서 사람이 정할 일입니다.",
+  "is_error": false,
+  "total_cost_usd": 0.47317909999999996,
+  "duration_ms": 74857,
+  "num_turns": 16,
+  "usage": {
+    "input_tokens": 28,
+    "cache_creation_input_tokens": 37456,
+    "cache_read_input_tokens": 785074,
+    "output_tokens": 4685,
+    "output_tokens_details": {
+      "thinking_tokens": 85
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 37456,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 818,
+        "cache_read_input_tokens": 69829,
+        "cache_creation_input_tokens": 650,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 650
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 7515,
+      "cacheReadInputTokens": 843203,
+      "cacheCreationInputTokens": 53950,
+      "webSearchRequests": 0,
+      "costUSD": 0.3506133,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 262,
+      "cacheCreationEphemeral5mInputTokens": 16494,
+      "cacheCreationEphemeral1hInputTokens": 37456,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-opus-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1848,
+      "cacheReadInputTokens": 32329,
+      "cacheCreationInputTokens": 15820,
+      "webSearchRequests": 0,
+      "costUSD": 0.1225658,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 323,
+      "cacheCreationEphemeral5mInputTokens": 15820,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": []
+}

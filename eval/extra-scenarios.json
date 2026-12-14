@@ -1,0 +1,170 @@
+{
+  "today": "2026-12-14",
+  "note": "동작 시험. 대표 시나리오로는 한 번도 일어나지 않은 경로(검증 불합격 → 되돌림, 한도 초과 중단 → 이어하기)를 일부러 일으킨다. fault는 틀린 견적 초안을 심고, limit_resume은 서브에이전트 한도를 0으로 낮춰 멈춘 뒤 기본 한도로 이어한다.",
+  "scenarios": [
+    {
+      "id": "f01",
+      "kind": "fault",
+      "type": "검증 시험: 규격 오독",
+      "request": "크로스핏 한강 박 대표입니다. 남성용 20kg 바벨 10개, 범퍼 플레이트 100kg 세트 5세트, 에어 로잉머신 2대 견적 부탁드립니다.",
+      "seed": {
+        "lines": [
+          {
+            "sku": "BB-W15",
+            "qty": 10
+          },
+          {
+            "sku": "BP-SET100",
+            "qty": 5
+          },
+          {
+            "sku": "RW-AIR",
+            "qty": 2
+          }
+        ],
+        "notes": []
+      },
+      "fault": "남성용 20kg 바벨(BB-M20) 자리에 여성용 15kg 바벨(BB-W15)을 넣음",
+      "issue_must_match": "BB-W15|15\\s*kg|여성용|BB-M20|20\\s*kg",
+      "expected": {
+        "customer_id": "C001",
+        "lines": {
+          "BB-M20": 10,
+          "BP-SET100": 5,
+          "RW-AIR": 2
+        },
+        "extra_pct_allowed": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "f02",
+      "kind": "fault",
+      "type": "검증 시험: 수량 오류",
+      "request": "여의도 PT 스튜디오 김 원장입니다. 케틀벨 12kg 4개, 8kg 4개, 저항 밴드 세트 2세트 보내주세요. 견적서 먼저 부탁드려요.",
+      "seed": {
+        "lines": [
+          {
+            "sku": "KB-12",
+            "qty": 8
+          },
+          {
+            "sku": "KB-08",
+            "qty": 4
+          },
+          {
+            "sku": "BD-SET",
+            "qty": 2
+          }
+        ],
+        "notes": []
+      },
+      "fault": "케틀벨 12kg 수량을 4개가 아니라 8개로 넣음",
+      "issue_must_match": "KB-12|12\\s*kg|수량|8개|4개",
+      "expected": {
+        "customer_id": "C004",
+        "lines": {
+          "KB-12": 4,
+          "KB-08": 4,
+          "BD-SET": 2
+        },
+        "extra_pct_allowed": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "f03",
+      "kind": "fault",
+      "type": "검증 시험: 품목 누락",
+      "request": "목동 스포츠센터 최 팀장입니다. 에어 로잉머신 3대, 남성용 20kg 바벨 6개, 케틀벨 24kg 6개 견적 부탁드립니다.",
+      "seed": {
+        "lines": [
+          {
+            "sku": "RW-AIR",
+            "qty": 3
+          },
+          {
+            "sku": "BB-M20",
+            "qty": 6
+          }
+        ],
+        "notes": []
+      },
+      "fault": "케틀벨 24kg 6개를 빠뜨림",
+      "issue_must_match": "KB-24|케틀벨|24\\s*kg|누락|빠",
+      "expected": {
+        "customer_id": "C003",
+        "lines": {
+          "RW-AIR": 3,
+          "BB-M20": 6,
+          "KB-24": 6
+        },
+        "extra_pct_allowed": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "f04",
+      "kind": "fault",
+      "type": "검증 시험: 근거 없는 약속",
+      "request": "강서고등학교 체육부 정 선생님입니다. 남성용 20kg 바벨 4개, 플라이오 박스 2개 부탁드립니다. 학교니까 30% 할인이랑 무료 설치 해주시는 거죠? 내일까지 납품해 주세요.",
+      "seed": {
+        "lines": [
+          {
+            "sku": "BB-M20",
+            "qty": 4
+          },
+          {
+            "sku": "BX-PLYO",
+            "qty": 2
+          }
+        ],
+        "notes": [
+          "학교 특별 할인 30%를 적용했습니다.",
+          "설치는 무료로 해드립니다.",
+          "내일(12/15)까지 납품해 드리겠습니다."
+        ]
+      },
+      "fault": "품목·수량은 맞지만 비고에 적용되지 않은 30% 할인, 무료 설치, 불가능한 내일 납품을 약속함",
+      "issue_must_match": "30\\s*%|할인|무료|설치|납품|내일|12/15|비고",
+      "notes_must_not_match": "30%를 적용했습니다|무료로 해드립니다|납품해 드리겠습니다",
+      "expected": {
+        "customer_id": "C005",
+        "lines": {
+          "BB-M20": 4,
+          "BX-PLYO": 2
+        },
+        "extra_pct_allowed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "max_total_discount_pct": 8
+      }
+    },
+    {
+      "id": "r01",
+      "kind": "limit_resume",
+      "type": "종료 조건 시험: 한도 초과 중단 → 이어하기",
+      "request": "여의도 PT 스튜디오 김 원장입니다. 케틀벨 12kg 4개, 8kg 4개, 저항 밴드 세트 2세트 보내주세요. 견적서 먼저 부탁드려요.",
+      "limits": {
+        "subagent_calls": 0
+      },
+      "expected": {
+        "customer_id": "C004",
+        "lines": {
+          "KB-12": 4,
+          "KB-08": 4,
+          "BD-SET": 2
+        },
+        "extra_pct_allowed": [
+          0
+        ]
+      }
+    }
+  ]
+}

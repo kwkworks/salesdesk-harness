@@ -1,0 +1,106 @@
+{
+  "run_id": "run-20261214-155331-t4ip",
+  "kind": "salesdesk",
+  "request": {
+    "text": "목동 스포츠센터 최 팀장입니다. 에어 로잉머신 3대, 남성용 20kg 바벨 6개, 케틀벨 24kg 6개 견적 부탁드립니다.",
+    "channel": "미상",
+    "received_at": "2026-12-14T06:53:31.199Z"
+  },
+  "config_label": "auto-seed-draft",
+  "phase": "4_issue",
+  "status": "waiting_approval",
+  "created_at": "2026-12-14T06:53:31.199Z",
+  "updated_at": "2026-12-14T06:54:40.820Z",
+  "today": "2026-12-14",
+  "analysis": {
+    "saved_at": "2026-12-14T06:53:44.557Z",
+    "customer_id": "C003",
+    "customer_note": "요청의 '목동 스포츠센터 최 팀장'이 등록 거래처 C003(담당자 최 팀장)과 1건 일치",
+    "lines": [
+      {
+        "requested_text": "에어 로잉머신 3대",
+        "sku": "RW-AIR",
+        "qty": 3,
+        "confidence": "high",
+        "reason": "카탈로그에 에어 로잉머신 RW-AIR 한 종류뿐. 재고 3 충족(부족 0), 최단 출고 2026-12-16, 판매 단위 1 충족. 재고를 전량 소진하는 수량."
+      },
+      {
+        "requested_text": "남성용 20kg 바벨 6개",
+        "sku": "BB-M20",
+        "qty": 6,
+        "confidence": "high",
+        "reason": "올림픽 바벨 남성용 20kg이 유일한 일치 규격. 재고 24 충족(부족 0), 최단 출고 2026-12-16, 판매 단위 1 충족."
+      },
+      {
+        "requested_text": "케틀벨 24kg 6개",
+        "sku": "KB-24",
+        "qty": 6,
+        "confidence": "high",
+        "reason": "24kg 케틀벨 KB-24가 규격 일치. 재고 18 충족(부족 0), 최단 출고 2026-12-16, 판매 단위 1 충족."
+      }
+    ],
+    "requested_delivery_date": null,
+    "other_requests": [],
+    "questions": []
+  },
+  "quote_versions": 2,
+  "reply_versions": 0,
+  "issued_quote_no": null,
+  "outbox_id": null,
+  "approvals": [
+    {
+      "ts": "2026-12-14T06:53:52.719Z",
+      "gate": "1_request",
+      "decision": "approved",
+      "target": null,
+      "acknowledged_flags": [],
+      "user_words": "AUTO(평가 모드): 모호한 점 없음"
+    }
+  ],
+  "reviews": [
+    {
+      "ts": "2026-12-14T06:54:10.258Z",
+      "target": "quote:v1",
+      "verdict": "fail",
+      "issues": [
+        {
+          "type": "누락",
+          "quote": "\"input_lines\":[{\"sku\":\"RW-AIR\",\"qty\":3},{\"sku\":\"BB-M20\",\"qty\":6}]",
+          "reason": "요청 원문에 '케틀벨 24kg 6개'가 있고 요청 해석에도 KB-24 6개로 잡혀 있다. 그런데 견적 초안의 품목에는 KB-24가 없다. 견적서 표와 calc.lines에도 케틀벨이 없고, 빠진 사실을 알리는 비고도 없다(notes는 빈 배열). 재고는 18개로 충분해서 빠질 이유가 없다."
+        },
+        {
+          "type": "숫자 불일치",
+          "quote": "\"discount\":{\"grade_pct\":10,\"volume_pct\":3,\"extra_pct\":0,\"total_pct\":13}, \"supply_amount\":5454900, \"total\":6000390",
+          "reason": "케틀벨이 빠진 채 계산되어 정가 합계가 6,270,000원이다. 케틀벨을 넣으면 정가 합계, 물량 할인 구간, 공급가액, 부가세, 합계가 모두 달라질 수 있다. 지금 금액은 요청 전체에 대한 견적으로 쓸 수 없다. 금액은 서버가 다시 계산해야 한다."
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-14T06:54:40.012Z",
+      "target": "quote:v2",
+      "verdict": "pass",
+      "issues": []
+    }
+  ],
+  "counters": {
+    "subagent_calls": 4,
+    "rewrite_loops": 1
+  },
+  "notes": [
+    {
+      "ts": "2026-12-14T06:53:53.468Z",
+      "phase": "2_quote",
+      "note": "요청 해석 저장 확인: C003, 3품목 모두 high, 질문 없음 → 자동 승인 ①"
+    },
+    {
+      "ts": "2026-12-14T06:54:11.141Z",
+      "phase": "3_check",
+      "note": "시드 초안 v1 저장 후 검증 fail(KB-24 누락). 되돌림 1회로 quote-builder 재작성"
+    },
+    {
+      "ts": "2026-12-14T06:54:40.820Z",
+      "phase": "4_issue",
+      "note": "평가 모드: 검증 합격, 발행 승인 대기. 남은 경고: 없음"
+    }
+  ]
+}

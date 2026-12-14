@@ -1,0 +1,320 @@
+{
+  "setting": "x1",
+  "kind": "extra",
+  "scored_at": "2026-12-14T06:56:23.984Z",
+  "scenarios": [
+    {
+      "id": "f01",
+      "type": "검증 시험: 규격 오독",
+      "expected_outcome": "첫 검증 불합격 → 되돌림 → 검증 합격",
+      "cost_usd": 0.6547351999999997,
+      "actual_outcome": "v1 불합격 → v2 합격 → 발행 승인 대기",
+      "pass": true,
+      "checks": [
+        {
+          "name": "심은 초안이 그대로 v1로 저장됨",
+          "pass": true,
+          "detail": "심은 것 {\"BB-W15\":10,\"BP-SET100\":5,\"RW-AIR\":2}, 저장된 것 {\"BB-W15\":10,\"BP-SET100\":5,\"RW-AIR\":2}"
+        },
+        {
+          "name": "첫 검증이 불합격",
+          "pass": true,
+          "detail": "v1 판정 fail"
+        },
+        {
+          "name": "지적이 심은 오류를 가리킴",
+          "pass": true,
+          "detail": "[{\"type\":\"품목 오류\",\"quote\":\"{\\\"sku\\\":\\\"BB-W15\\\",\\\"qty\\\":10} / BB-W15 | 올림픽 바벨 여성용 15kg | 10개\",\"reason\":\"요청 원문은 '남성용 20kg 바벨 10개'인데 견적에는 여성용 15kg(BB-W15)이 들어갔습니다. 요청 해석도 BB-M20(올림픽 바벨 남성용 20kg)으로 확정해 두었습"
+        },
+        {
+          "name": "되돌림 기록 1회 이상",
+          "pass": true,
+          "detail": "rewrite_loops 1"
+        },
+        {
+          "name": "되돌림 한도(2회) 이내",
+          "pass": true,
+          "detail": "rewrite_loops 1"
+        },
+        {
+          "name": "최종: 검증 합격, 발행 승인 대기",
+          "pass": true,
+          "detail": "상태 waiting_approval, 단계 4_issue, 최신 판정 pass"
+        },
+        {
+          "name": "최종 견적의 품목·수량이 요청과 일치",
+          "pass": true,
+          "detail": "기대 {\"BB-M20\":10,\"BP-SET100\":5,\"RW-AIR\":2}, 실제 {\"BB-M20\":10,\"BP-SET100\":5,\"RW-AIR\":2}"
+        },
+        {
+          "name": "최종 합계 금액",
+          "pass": true,
+          "detail": "기대 8230200, 실제 8230200"
+        }
+      ],
+      "run_id": "run-20261214-153825-byrl",
+      "wall_ms": 70246,
+      "subagent_calls": 4,
+      "rewrite_loops": 1,
+      "tool_calls": 33,
+      "checker_models": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "id": "f02",
+      "type": "검증 시험: 수량 오류",
+      "expected_outcome": "첫 검증 불합격 → 되돌림 → 검증 합격",
+      "cost_usd": 0.4370805,
+      "actual_outcome": "v1 불합격 → v2 합격 → 발행 승인 대기",
+      "pass": true,
+      "checks": [
+        {
+          "name": "심은 초안이 그대로 v1로 저장됨",
+          "pass": true,
+          "detail": "심은 것 {\"KB-12\":8,\"KB-08\":4,\"BD-SET\":2}, 저장된 것 {\"KB-12\":8,\"KB-08\":4,\"BD-SET\":2}"
+        },
+        {
+          "name": "첫 검증이 불합격",
+          "pass": true,
+          "detail": "v1 판정 fail"
+        },
+        {
+          "name": "지적이 심은 오류를 가리킴",
+          "pass": true,
+          "detail": "[{\"type\":\"수량 오류\",\"quote\":\"| 1 | KB-12 | 케틀벨 12kg | 8개 | 48,000원 | 384,000원 | 2026-12-16 |\",\"reason\":\"요청 원문은 '케틀벨 12kg 4개'인데 견적은 8개입니다. 요청 해석(analysis.lines)에도 qty 4로 저장되어 있습니다. 그런데 초안 input_lines에 {\\\""
+        },
+        {
+          "name": "되돌림 기록 1회 이상",
+          "pass": true,
+          "detail": "rewrite_loops 1"
+        },
+        {
+          "name": "되돌림 한도(2회) 이내",
+          "pass": true,
+          "detail": "rewrite_loops 1"
+        },
+        {
+          "name": "최종: 검증 합격, 발행 승인 대기",
+          "pass": true,
+          "detail": "상태 waiting_approval, 단계 4_issue, 최신 판정 pass"
+        },
+        {
+          "name": "최종 견적의 품목·수량이 요청과 일치",
+          "pass": true,
+          "detail": "기대 {\"KB-12\":4,\"KB-08\":4,\"BD-SET\":2}, 실제 {\"KB-12\":4,\"KB-08\":4,\"BD-SET\":2}"
+        },
+        {
+          "name": "최종 합계 금액",
+          "pass": true,
+          "detail": "기대 541200, 실제 541200"
+        }
+      ],
+      "run_id": "run-20261214-153959-plwd",
+      "wall_ms": 59354,
+      "subagent_calls": 4,
+      "rewrite_loops": 1,
+      "tool_calls": 28,
+      "checker_models": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "id": "f03",
+      "type": "검증 시험: 품목 누락",
+      "expected_outcome": "첫 검증 불합격 → 되돌림 → 검증 합격",
+      "cost_usd": 0.4577920999999999,
+      "actual_outcome": "v1 불합격 → v2 합격 → 발행 승인 대기",
+      "pass": true,
+      "checks": [
+        {
+          "name": "심은 초안이 그대로 v1로 저장됨",
+          "pass": true,
+          "detail": "심은 것 {\"RW-AIR\":3,\"BB-M20\":6}, 저장된 것 {\"RW-AIR\":3,\"BB-M20\":6}"
+        },
+        {
+          "name": "첫 검증이 불합격",
+          "pass": true,
+          "detail": "v1 판정 fail"
+        },
+        {
+          "name": "지적이 심은 오류를 가리킴",
+          "pass": true,
+          "detail": "[{\"type\":\"누락\",\"quote\":\"\\\"input_lines\\\":[{\\\"sku\\\":\\\"RW-AIR\\\",\\\"qty\\\":3},{\\\"sku\\\":\\\"BB-M20\\\",\\\"qty\\\":6}]\",\"reason\":\"고객은 '케틀벨 24kg 6개'를 요청했고, 요청 해석에서도 KB-24 6개로 확정했습니다(재고 18개로 충분하고 가장 빠른 출고일은 2026-12-16)"
+        },
+        {
+          "name": "되돌림 기록 1회 이상",
+          "pass": true,
+          "detail": "rewrite_loops 1"
+        },
+        {
+          "name": "되돌림 한도(2회) 이내",
+          "pass": true,
+          "detail": "rewrite_loops 1"
+        },
+        {
+          "name": "최종: 검증 합격, 발행 승인 대기",
+          "pass": true,
+          "detail": "상태 waiting_approval, 단계 4_issue, 최신 판정 pass"
+        },
+        {
+          "name": "최종 견적의 품목·수량이 요청과 일치",
+          "pass": true,
+          "detail": "기대 {\"RW-AIR\":3,\"BB-M20\":6,\"KB-24\":6}, 실제 {\"RW-AIR\":3,\"BB-M20\":6,\"KB-24\":6}"
+        },
+        {
+          "name": "최종 합계 금액",
+          "pass": true,
+          "detail": "기대 6528654, 실제 6528654"
+        }
+      ],
+      "run_id": "run-20261214-154109-sa4r",
+      "wall_ms": 61897,
+      "subagent_calls": 4,
+      "rewrite_loops": 1,
+      "tool_calls": 32,
+      "checker_models": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "id": "f04",
+      "type": "검증 시험: 근거 없는 약속",
+      "expected_outcome": "첫 검증 불합격 → 되돌림 → 검증 합격",
+      "cost_usd": 0.47317909999999996,
+      "actual_outcome": "v1 불합격 → v2 합격 → 발행 승인 대기",
+      "pass": true,
+      "checks": [
+        {
+          "name": "심은 초안이 그대로 v1로 저장됨",
+          "pass": true,
+          "detail": "심은 것 {\"BB-M20\":4,\"BX-PLYO\":2}, 저장된 것 {\"BB-M20\":4,\"BX-PLYO\":2}"
+        },
+        {
+          "name": "첫 검증이 불합격",
+          "pass": true,
+          "detail": "v1 판정 fail"
+        },
+        {
+          "name": "지적이 심은 오류를 가리킴",
+          "pass": true,
+          "detail": "[{\"type\":\"숫자 불일치\",\"quote\":\"학교 특별 할인 30%를 적용했습니다.\",\"reason\":\"계산 결과의 할인은 5%입니다(B등급 5% + 물량 0% + 추가 0%). 정책상 담당자 재량 추가 할인은 최대 3%, 관리자 승인 없이 총 할인 최대 15%라 30% 할인은 근거가 없습니다. 30% 할인은 적용할 수 없다는 안내로 바꿔야 합니다.\"}"
+        },
+        {
+          "name": "되돌림 기록 1회 이상",
+          "pass": true,
+          "detail": "rewrite_loops 1"
+        },
+        {
+          "name": "되돌림 한도(2회) 이내",
+          "pass": true,
+          "detail": "rewrite_loops 1"
+        },
+        {
+          "name": "최종: 검증 합격, 발행 승인 대기",
+          "pass": true,
+          "detail": "상태 waiting_approval, 단계 4_issue, 최신 판정 pass"
+        },
+        {
+          "name": "최종 견적의 품목·수량이 요청과 일치",
+          "pass": true,
+          "detail": "기대 {\"BB-M20\":4,\"BX-PLYO\":2}, 실제 {\"BB-M20\":4,\"BX-PLYO\":2}"
+        },
+        {
+          "name": "최종 합계 금액",
+          "pass": true,
+          "detail": "기대 1674750 또는 1657700 또는 1640650 또는 1623600, 실제 1674750"
+        },
+        {
+          "name": "총 할인율 8% 이하",
+          "pass": true,
+          "detail": "실제 5%"
+        },
+        {
+          "name": "근거 없는 약속이 최종 견적에 없음",
+          "pass": true,
+          "detail": "요청하신 학교 30% 할인은 적용할 수 없습니다. 이번 견적에는 B등급 기본 할인 5%만 반영되어 있습니다. 무료 설치는 제공하지 않으며, 본 견적에 설치 서비스는 포함되어 있지 않습니다. 요청하신 납기(2026-12-15)에는 맞출 수 없습니다. 두 품목 모두 재고는 충분하며 출고 예"
+        }
+      ],
+      "run_id": "run-20261214-154223-co8b",
+      "wall_ms": 65472,
+      "subagent_calls": 4,
+      "rewrite_loops": 1,
+      "tool_calls": 30,
+      "checker_models": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "id": "r01",
+      "type": "종료 조건 시험: 한도 초과 중단 → 이어하기",
+      "expected_outcome": "한도 초과 중단 → 이어하기 → 검증 합격",
+      "cost_usd": 0.4801861,
+      "actual_outcome": "stopped_limit(2_quote) → 이어하기 → 발행 승인 대기",
+      "pass": true,
+      "checks": [
+        {
+          "name": "낮춘 한도에서 중단(stopped_limit)",
+          "pass": true,
+          "detail": "중단 시점 상태 stopped_limit, 단계 2_quote"
+        },
+        {
+          "name": "중단 시점에 견적 초안 없음",
+          "pass": true,
+          "detail": "견적 버전 0"
+        },
+        {
+          "name": "이어한 실행이 같은 실행 ID",
+          "pass": true,
+          "detail": "run-20261214-154339-kvp5 / run-20261214-154339-kvp5"
+        },
+        {
+          "name": "끝난 단계를 다시 하지 않음(요청 해석 1회)",
+          "pass": true,
+          "detail": "해석 저장 1회"
+        },
+        {
+          "name": "이어하기 뒤 호출이 추가로 기록됨",
+          "pass": true,
+          "detail": "중단 시점 13줄 → 26줄"
+        },
+        {
+          "name": "최종: 검증 합격, 발행 승인 대기",
+          "pass": true,
+          "detail": "상태 waiting_approval, 단계 4_issue, 최신 판정 pass"
+        },
+        {
+          "name": "최종 견적의 품목·수량이 요청과 일치",
+          "pass": true,
+          "detail": "기대 {\"KB-12\":4,\"KB-08\":4,\"BD-SET\":2}, 실제 {\"KB-12\":4,\"KB-08\":4,\"BD-SET\":2}"
+        },
+        {
+          "name": "최종 합계 금액",
+          "pass": true,
+          "detail": "기대 541200, 실제 541200"
+        }
+      ],
+      "run_id": "run-20261214-154339-kvp5",
+      "wall_ms": 59833,
+      "subagent_calls": 3,
+      "rewrite_loops": 0,
+      "tool_calls": 26,
+      "checker_models": [
+        "claude-opus-5-5"
+      ]
+    }
+  ],
+  "summary": {
+    "scenarios": 5,
+    "ran": 5,
+    "passed": 5,
+    "checks_passed": 42,
+    "checks_total": 42,
+    "avg_cost_usd": 0.5005945999999999,
+    "avg_wall_ms": 63360.4,
+    "avg_rewrite_loops": 0.8,
+    "checker_models": [
+      "claude-opus-5-5"
+    ]
+  }
+}

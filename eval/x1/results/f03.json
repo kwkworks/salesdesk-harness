@@ -1,0 +1,76 @@
+{
+  "result": "평가 모드(검증 시험)가 끝났습니다. 검증은 틀린 초안을 잡아냈고, 견적은 발행하지 않고 멈췄습니다.\n\n- **실행 ID:** `run-20261214-154109-sa4r`\n- **멈춘 지점:** 4단계 견적 발행 앞(`waiting_approval`). 검증은 합격했고 발행 승인을 기다리는 상태입니다.\n- **시험 결과:** 고의로 틀리게 만든 첫 초안 v1(KB-24 케틀벨 6개 누락)을 quote-checker가 `fail`로 잡았습니다. 지적은 \"요청한 품목이 이유 안내 없이 빠졌다\"였습니다.\n- **되돌림:** quote-builder가 v2에 KB-24 6개를 넣었고, v2는 `pass`였습니다. 되돌림은 1회입니다.\n- **최신 견적 v2:**\n  - 품목: 에어 로잉머신 3대, 올림픽 바벨 남성용 20kg 6개, 케틀벨 24kg 6개. 출고일은 모두 2026-12-16입니다.\n  - 정가 합계 6,822,000원, 할인 13%, 공급가액 5,935,140원, 배송비 0원, 부가세 593,514원, **합계 6,528,654원**입니다.\n  - 여신은 한도 3천만 원 중 이번 견적 후 6,528,654원이라 초과하지 않습니다.\n  - 경고는 없습니다.\n- **호출 수:** 서브에이전트 4회(request-analyst 1, quote-checker 2, quote-builder 1), 도구 호출 31회. 한도 초과는 없습니다.\n\n평가 모드라 견적 발행, 회신 작성, 발송함 저장은 하지 않았습니다. 실제 메일도 보내지 않았습니다.",
+  "is_error": false,
+  "total_cost_usd": 0.4577920999999999,
+  "duration_ms": 69634,
+  "num_turns": 16,
+  "usage": {
+    "input_tokens": 28,
+    "cache_creation_input_tokens": 36127,
+    "cache_read_input_tokens": 778130,
+    "output_tokens": 4104,
+    "output_tokens_details": {
+      "thinking_tokens": 111
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 36127,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 657,
+        "cache_read_input_tokens": 68647,
+        "cache_creation_input_tokens": 543,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 543
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 7025,
+      "cacheReadInputTokens": 837126,
+      "cacheCreationInputTokens": 53238,
+      "webSearchRequests": 0,
+      "costUSD": 0.34133209999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 162,
+      "cacheCreationEphemeral5mInputTokens": 17111,
+      "cacheCreationEphemeral1hInputTokens": 36127,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-opus-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 1576,
+      "cacheReadInputTokens": 32325,
+      "cacheCreationInputTokens": 15687,
+      "webSearchRequests": 0,
+      "costUSD": 0.11646000000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 277,
+      "cacheCreationEphemeral5mInputTokens": 15687,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": []
+}

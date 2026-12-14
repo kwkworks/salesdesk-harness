@@ -89,6 +89,7 @@ const SEV = { block: ["bad", "고쳐야 함"], ack: ["warn", "승인 필요"], i
 const CONF = { high: "ok", medium: "warn", low: "bad" };
 const tokensOf = (u) => (u ? (u.input_tokens || 0) + (u.output_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0) : null);
 const runTokens = (r) => { const t = r.trace.filter((e) => e.tool === "SubagentStop" && e.usage).map((e) => tokensOf(e.usage)); return t.length ? t.reduce((a, b) => a + b, 0) : null; };
+const runCost = (r) => r.headless?.cost_usd ?? r.usage?.total_cost_usd ?? null;
 const latestQuote = (r) => r.quotes[r.quotes.length - 1] || null;
 const runTotal = (r) => r.issued?.total ?? latestQuote(r)?.calc?.total ?? null;
 const runCustomer = (r) => r.issued?.customer_label ?? latestQuote(r)?.customer_label ?? r.state.analysis?.customer_note ?? "—";
@@ -100,6 +101,7 @@ document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click
 function show(tab, arg) {
   document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === tab || (tab === "run" && b.dataset.tab === "runs"))));
   ({ runs: viewRuns, run: viewRun, issued: viewIssued, eval: viewEval })[tab](arg);
+  history.replaceState(null, "", tab === "run" ? "#run=" + D.runs[arg].run_id : tab === "runs" ? location.pathname : "#" + tab);
   window.scrollTo(0, 0);
 }
 
@@ -113,7 +115,7 @@ function viewRuns() {
       <td>${esc(cut(runCustomer(r), 24))}</td><td class="num">${r.quotes.length}</td><td class="num">${won(runTotal(r))}</td>
       <td>${r.issued ? `<code>${esc(r.issued.quote_no)}</code>${r.issued.cancelled ? ' <span class="tag bad">취소</span>' : ""}` : "—"}</td>
       <td>${r.outbox ? `<code>${esc(r.outbox.outbox_id)}</code>` : "—"}</td>
-      <td class="num">${ms(r.wall_ms)}</td><td class="num">${usd(r.headless?.cost_usd)}</td></tr>`).join("")}</tbody></table></div>
+      <td class="num">${ms(r.wall_ms)}</td><td class="num">${usd(runCost(r))}</td></tr>`).join("")}</tbody></table></div>
     <p class="muted small" style="margin:10px 0 0">행을 누르면 단계별 도구 호출 기록을 봅니다. 비용은 헤드리스로 실행한 평가 건에만 기록됩니다.</p></div>`;
   document.querySelectorAll(".run-row").forEach((tr) => {
     const go = () => show("run", +tr.dataset.i);
@@ -168,7 +170,7 @@ function viewRun(i) {
       <div class="stat"><b>${esc(r.outbox?.outbox_id ?? "—")}</b><span>발송함 ID</span></div>
       <div class="stat"><b>${ms(r.wall_ms)}</b><span>소요 시간</span></div>
       <div class="stat"><b>${num(runTokens(r))}</b><span>서브에이전트 토큰</span></div>
-      <div class="stat"><b>${usd(r.headless?.cost_usd)}</b><span>비용</span></div>
+      <div class="stat"><b>${usd(runCost(r))}</b><span>비용${r.headless ? "" : r.usage ? " (정가 환산 추정)" : ""}</span></div>
       <div class="stat"><b>${esc(s.counters?.subagent_calls ?? 0)} · ${esc(s.counters?.rewrite_loops ?? 0)}</b><span>서브에이전트 · 되돌림</span></div>
     </div></div>
 
@@ -177,6 +179,10 @@ function viewRun(i) {
     <tbody>${Object.entries(byStage).sort().map(([k, g]) => `<tr><td>${esc(k)}</td><td class="num">${g.n}</td><td class="num">${g.fail}</td><td class="num">${ms(g.ms)}</td><td><div class="bar" style="width:${(g.ms / maxMs) * 100}%"></div></td></tr>`).join("")}</tbody></table></div>` : '<p class="empty">기록 없음</p>'}
     ${agents.length ? `<h3>서브에이전트별 토큰·시간</h3><div class="scroll"><table><thead><tr><th>에이전트</th><th>모델</th><th class="num">입력</th><th class="num">출력</th><th class="num">캐시 읽기</th><th class="num">소요</th></tr></thead><tbody>
       ${agents.map((x) => `<tr><td>${esc(x.agent ?? "—")}</td><td><code>${esc(x.model ?? "—")}</code></td><td class="num">${num(x.usage ? (x.usage.input_tokens || 0) + (x.usage.cache_creation_input_tokens || 0) : null)}</td><td class="num">${num(x.usage?.output_tokens)}</td><td class="num">${num(x.usage?.cache_read_input_tokens)}</td><td class="num">${ms(x.agent_duration_ms)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="muted small" style="margin:10px 0 0">이 실행에는 서브에이전트별 토큰 기록이 없습니다.</p>'}
+    ${r.usage ? `<h3>세션 전체 토큰·비용 (오케스트레이터 포함)</h3><div class="scroll"><table><thead><tr><th>역할</th><th>모델</th><th class="num">요청</th><th class="num">입력</th><th class="num">출력</th><th class="num">캐시 읽기</th><th class="num">캐시 쓰기</th><th class="num">비용</th></tr></thead><tbody>
+      ${r.usage.parts.map((x) => `<tr><td>${esc(x.role)}</td><td><code>${esc(x.model)}</code></td><td class="num">${num(x.requests)}</td><td class="num">${num(x.input)}</td><td class="num">${num(x.output)}</td><td class="num">${num(x.cache_read)}</td><td class="num">${num(x.cache_write_5m + x.cache_write_1h)}</td><td class="num">${usd(x.cost_usd)}</td></tr>`).join("")}
+      <tr><td colspan="2"><b>합계</b></td><td></td><td colspan="4" class="num">${num(r.usage.total_tokens)} 토큰</td><td class="num"><b>${usd(r.usage.total_cost_usd)}</b></td></tr></tbody></table></div>
+      <p class="muted small" style="margin:8px 0 0">${esc(r.usage.method)}</p>` : ""}
   </div>
 
   <div class="card"><h2>사람 승인 기록</h2>${s.approvals?.length ? `<div class="scroll"><table><thead><tr><th>시각</th><th>지점</th><th>결정</th><th>대상</th><th>확인한 경고</th><th>사용자가 답한 말</th></tr></thead><tbody>
@@ -238,7 +244,13 @@ function viewEval() {
 }
 
 $("#gen").textContent = D.generated_at ? "자료 생성: " + time(D.generated_at) : "";
-show("runs");
+(function openFromHash() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const i = h.startsWith("run=") ? D.runs.findIndex((r) => r.run_id === h.slice(4)) : -1;
+  if (i >= 0) show("run", i);
+  else if (h === "issued" || h === "eval") show(h);
+  else show("runs");
+})();
 </script>
 </body>
 </html>

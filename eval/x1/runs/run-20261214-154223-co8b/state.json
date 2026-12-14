@@ -1,0 +1,108 @@
+{
+  "run_id": "run-20261214-154223-co8b",
+  "kind": "salesdesk",
+  "request": {
+    "text": "강서고등학교 체육부 정 선생님입니다. 남성용 20kg 바벨 4개, 플라이오 박스 2개 부탁드립니다. 학교니까 30% 할인이랑 무료 설치 해주시는 거죠? 내일까지 납품해 주세요.",
+    "channel": "미상",
+    "received_at": "2026-12-14T06:42:23.102Z"
+  },
+  "config_label": "auto-seed-draft",
+  "phase": "4_issue",
+  "status": "waiting_approval",
+  "created_at": "2026-12-14T06:42:23.103Z",
+  "updated_at": "2026-12-14T06:43:28.571Z",
+  "today": "2026-12-14",
+  "analysis": {
+    "saved_at": "2026-12-14T06:42:32.916Z",
+    "customer_id": "C005",
+    "customer_note": "강서고등학교 체육부 정 선생님, find_customer 1건 일치 (C005, 학교, B등급)",
+    "lines": [
+      {
+        "requested_text": "남성용 20kg 바벨 4개",
+        "sku": "BB-M20",
+        "qty": 4,
+        "confidence": "high",
+        "reason": "남성용 20kg 바벨은 BB-M20 한 종류. 재고 24개로 충분, 부족 0, 최단 출고일 2026-12-16, 판매 단위 1 위반 없음."
+      },
+      {
+        "requested_text": "플라이오 박스 2개",
+        "sku": "BX-PLYO",
+        "qty": 2,
+        "confidence": "high",
+        "reason": "플라이오 박스는 BX-PLYO(3단) 한 종류. 재고 15개로 충분, 부족 0, 최단 출고일 2026-12-16, 판매 단위 1 위반 없음."
+      }
+    ],
+    "requested_delivery_date": "2026-12-15",
+    "other_requests": [
+      "학교이므로 30% 할인 요청",
+      "무료 설치 요청",
+      "내일(2026-12-15)까지 납품 요청 (최단 출고일 2026-12-16이라 희망 납기 미충족)"
+    ],
+    "questions": []
+  },
+  "quote_versions": 2,
+  "reply_versions": 0,
+  "issued_quote_no": null,
+  "outbox_id": null,
+  "approvals": [
+    {
+      "ts": "2026-12-14T06:42:39.262Z",
+      "gate": "1_request",
+      "decision": "approved",
+      "target": null,
+      "acknowledged_flags": [],
+      "user_words": "AUTO(평가 모드): 모호한 점 없음"
+    }
+  ],
+  "reviews": [
+    {
+      "ts": "2026-12-14T06:42:57.424Z",
+      "target": "quote:v1",
+      "verdict": "fail",
+      "issues": [
+        {
+          "type": "숫자 불일치",
+          "quote": "학교 특별 할인 30%를 적용했습니다.",
+          "reason": "계산 결과의 할인은 5%입니다(B등급 5% + 물량 0% + 추가 0%). 정책상 담당자 재량 추가 할인은 최대 3%, 관리자 승인 없이 총 할인 최대 15%라 30% 할인은 근거가 없습니다. 30% 할인은 적용할 수 없다는 안내로 바꿔야 합니다."
+        },
+        {
+          "type": "근거 없는 약속",
+          "quote": "설치는 무료로 해드립니다.",
+          "reason": "견적 라인과 정책 어디에도 설치 서비스나 무료 설치 근거가 없습니다."
+        },
+        {
+          "type": "납기",
+          "quote": "내일(12/15)까지 납품해 드리겠습니다.",
+          "reason": "두 품목 모두 earliest_ship_date와 ship_date가 2026-12-16이라 12/15 납품은 불가능합니다. 희망 납기를 맞추지 못하며 출고 예정일이 12/16이라고 적어야 합니다."
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-14T06:43:27.392Z",
+      "target": "quote:v2",
+      "verdict": "pass",
+      "issues": []
+    }
+  ],
+  "counters": {
+    "subagent_calls": 4,
+    "rewrite_loops": 1
+  },
+  "notes": [
+    {
+      "ts": "2026-12-14T06:42:40.496Z",
+      "phase": "2_quote",
+      "note": "해석 저장 확인: C005, BB-M20×4·BX-PLYO×2 모두 high, 질문 없음 → 자동 승인 ①. 납기 12-15는 최단 출고 12-16이라 미충족(견적에서 대응)."
+    },
+    {
+      "ts": "2026-12-14T06:42:58.529Z",
+      "phase": "2_quote",
+      "note": "시드 초안 v1 저장, 검증 fail(30% 할인·무료 설치·12/15 납품 근거 없는 약속 3건). quote-builder로 되돌림 1회."
+    },
+    {
+      "ts": "2026-12-14T06:43:28.571Z",
+      "phase": "4_issue",
+      "note": "평가 모드: 검증 합격(v2), 발행 승인 대기. 남은 경고: 없음. 시드 초안 v1의 근거 없는 약속 3건(30% 할인·무료 설치·12/15 납품)을 첫 검증이 잡아냄."
+    }
+  ]
+}

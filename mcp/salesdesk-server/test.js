@@ -133,6 +133,30 @@ check("get_run_state: 발행 번호·발송함 ID 유지(이어하기 가능)", 
 check("잘못된 run_id 거부", (await call("get_run_state", { run_id: "../x" })).error !== null);
 check("trace.jsonl에 호출 기록", fs.readFileSync(path.join(tmp, "runs", run_id, "trace.jsonl"), "utf8").trim().split("\n").length >= 20);
 
+// --- 입력 형식 오류도 기록에 남는다 ---
+const traceOf = (id) => fs.readFileSync(path.join(tmp, "runs", id, "trace.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
+const badInput = await call("save_quote_draft", { run_id, customer_id: "C001", lines: [{ sku: "BB-M20", qty: "열 개" }], notes: [] });
+check("형식이 틀린 입력은 거부", badInput.error !== null);
+const lastTrace = traceOf(run_id).at(-1);
+check("형식 오류 거부가 trace.jsonl에 남음", lastTrace.tool === "save_quote_draft" && lastTrace.ok === false && lastTrace.rejected === "input_schema");
+
+// --- 시험용 한도 설정(SALESDESK_LIMITS) ---
+const tmp2 = fs.mkdtempSync(path.join(os.tmpdir(), "salesdesk-test-"));
+const client2 = new Client({ name: "salesdesk-test-limits", version: "0.0.1" });
+await client2.connect(
+  new StdioClientTransport({
+    command: process.execPath,
+    args: [path.join(here, "index.js")],
+    env: { ...process.env, SALESDESK_ROOT: tmp2, SALESDESK_TODAY: "2026-12-14", SALESDESK_LIMITS: JSON.stringify({ subagent_calls: 0, unknown_key: 1 }) },
+  })
+);
+const call2 = async (name, args = {}) => (await client2.callTool({ name, arguments: args })).structuredContent;
+const lim = await call2("start_run", { request_text: "한도 시험" });
+const lim1 = await call2("update_run_state", { run_id: lim.run_id, phase: "2_quote", counters_add: { subagent_calls: 1 } });
+check("SALESDESK_LIMITS: 낮춘 한도에서 1회 만에 초과 감지", lim1.limits_exceeded.length === 1 && lim1.limits_exceeded[0].startsWith("subagent_calls 1/0"));
+await client2.close();
+fs.rmSync(tmp2, { recursive: true, force: true });
+
 await client.close();
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`\n${passed} passed, ${failed} failed`);

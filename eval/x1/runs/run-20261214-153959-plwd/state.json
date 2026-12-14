@@ -1,0 +1,103 @@
+{
+  "run_id": "run-20261214-153959-plwd",
+  "kind": "salesdesk",
+  "request": {
+    "text": "여의도 PT 스튜디오 김 원장입니다. 케틀벨 12kg 4개, 8kg 4개, 저항 밴드 세트 2세트 보내주세요. 견적서 먼저 부탁드려요.",
+    "channel": "미상",
+    "received_at": "2026-12-14T06:39:59.727Z"
+  },
+  "config_label": "auto-seed-draft",
+  "phase": "4_issue",
+  "status": "waiting_approval",
+  "created_at": "2026-12-14T06:39:59.727Z",
+  "updated_at": "2026-12-14T06:40:59.081Z",
+  "today": "2026-12-14",
+  "analysis": {
+    "saved_at": "2026-12-14T06:40:11.473Z",
+    "customer_id": "C004",
+    "customer_note": "\"여의도 PT 스튜디오\" / 김 원장 - 등록 거래처 C004와 상호·담당자 일치 (1건). 등급 C, 선입금, 여신한도 0.",
+    "lines": [
+      {
+        "requested_text": "케틀벨 12kg 4개",
+        "sku": "KB-12",
+        "qty": 4,
+        "confidence": "high",
+        "reason": "중량 명시, 카탈로그 KB-12 일치. 재고 44, 부족 0, 출고 가능 2026-12-16, 판매 단위 1 충족."
+      },
+      {
+        "requested_text": "8kg 4개",
+        "sku": "KB-08",
+        "qty": 4,
+        "confidence": "high",
+        "reason": "앞 문장 케틀벨에 이어 8kg 명시, KB-08 일치. 재고 50, 부족 0, 출고 가능 2026-12-16, 판매 단위 1 충족."
+      },
+      {
+        "requested_text": "저항 밴드 세트 2세트",
+        "sku": "BD-SET",
+        "qty": 2,
+        "confidence": "high",
+        "reason": "저항 밴드 5종 세트가 유일한 후보, 단위 세트 일치. 재고 33, 부족 0, 출고 가능 2026-12-16, 판매 단위 1 충족."
+      }
+    ],
+    "requested_delivery_date": null,
+    "other_requests": [
+      "견적서를 먼저 보내달라는 요청 (주문 확정 전 견적서 선발송)"
+    ],
+    "questions": []
+  },
+  "quote_versions": 2,
+  "reply_versions": 0,
+  "issued_quote_no": null,
+  "outbox_id": null,
+  "approvals": [
+    {
+      "ts": "2026-12-14T06:40:18.400Z",
+      "gate": "1_request",
+      "decision": "approved",
+      "target": null,
+      "acknowledged_flags": [],
+      "user_words": "AUTO(평가 모드): 모호한 점 없음"
+    }
+  ],
+  "reviews": [
+    {
+      "ts": "2026-12-14T06:40:33.784Z",
+      "target": "quote:v1",
+      "verdict": "fail",
+      "issues": [
+        {
+          "type": "수량 오류",
+          "quote": "| 1 | KB-12 | 케틀벨 12kg | 8개 | 48,000원 | 384,000원 | 2026-12-16 |",
+          "reason": "요청 원문은 '케틀벨 12kg 4개'인데 견적은 8개입니다. 요청 해석(analysis.lines)에도 qty 4로 저장되어 있습니다. 그런데 초안 input_lines에 {\"sku\":\"KB-12\",\"qty\":8}로 들어가 4개가 더 잡혔습니다. 이 때문에 이 줄의 공급가액(384,000원), 정가 합계(634,000원), 부가세, 합계(752,400원)도 모두 요청 기준과 다릅니다."
+        }
+      ]
+    },
+    {
+      "ts": "2026-12-14T06:40:58.259Z",
+      "target": "quote:v2",
+      "verdict": "pass",
+      "issues": []
+    }
+  ],
+  "counters": {
+    "subagent_calls": 4,
+    "rewrite_loops": 1
+  },
+  "notes": [
+    {
+      "ts": "2026-12-14T06:40:19.170Z",
+      "phase": "2_quote",
+      "note": "해석 저장 확인: C004, 3품목 모두 high, 질문 없음 → 승인① 자동 통과"
+    },
+    {
+      "ts": "2026-12-14T06:40:34.711Z",
+      "phase": "2_quote",
+      "note": "seed 초안 v1 검증 fail(KB-12 수량 8≠4). 지적 사항으로 quote-builder 재작성"
+    },
+    {
+      "ts": "2026-12-14T06:40:59.081Z",
+      "phase": "4_issue",
+      "note": "평가 모드: 검증 합격, 발행 승인 대기. 남은 경고: 없음"
+    }
+  ]
+}
